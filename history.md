@@ -2,6 +2,8 @@
 
 ## January 1, 2027
 
+**Repository v0.5.5** · Added the [supplementary Lean proofs](lean/extension/README.md) for the stronger Appendix A assertion and the seven companion target predicates, with precise scope and clean source reproduction instructions. No manuscript or original fixed-tolerance proof source has changed.
+
 **Repository v0.5.4** · Added a statement on priority, attribution and corrections. The two manuscripts, theorem statements, proof sources and tests are unchanged. Tagged runs and manual verification check the file manifest.
 
 **Repository v0.5.3** · The preprint directory now opens the readability revision. The overview, citations and verification notes use the same edition. The 35 proof modules, four tests, mathematical statements, toolchain and dependency pins are unchanged. The public verification directory includes selected logs, the exact axiom outputs and reproducible controls. This repository starts from a clean snapshot. Earlier entries refer to manuscript and verification milestones.

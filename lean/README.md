@@ -12,7 +12,7 @@ The three main theorem statements of the fixed-tolerance window paper are stated
 
 [`Vale.sharpTransitionWindow`](Vale/WindowResults.lean) proves the conjunction of all three exact targets. The target definitions are not themselves proofs; the declarations above inhabit them. The proof uses actual labelled colour words, ordinary real convex hulls, one shared deletion set of size at most t, and the least restricted Helly number, rather than numerical surrogates. No general-position, closedness or full-dimensionality assumption is imposed on E.
 
-The project builds with Lean 4.34.1 and the pinned mathlib revision. The [catalogue](formalization.yaml) lists 72 audited declarations (including earlier auxiliary results); all have only `propext`, `Classical.choice`, and `Quot.sound`. This count is not a measure of mathematical novelty. The companion paper and optional Appendix A stronger product theorem are not claimed as completely formalized.
+The project builds with Lean 4.34.1 and the pinned mathlib revision. The [catalogue](formalization.yaml) lists 72 audited declarations (including earlier auxiliary results); all have only `propext`, `Classical.choice`, and `Quot.sound`. This count is not a measure of mathematical novelty. The original fixed-tolerance audit retains this scope. The [supplementary verification](extension/README.md) now also covers Appendix A’s stronger product theorem and the companion paper’s exact main target predicates.
 
 ## Proof map
 

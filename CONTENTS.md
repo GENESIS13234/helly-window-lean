@@ -6,7 +6,7 @@
 
 ## Manuscript map
 
-Paper titles open the PDF. Each manuscript directory contains a citation, build instructions, source and finite checks. [Lean formalization](lean/README.md) proves all three main statements of the fixed-tolerance window paper. The companion paper is not claimed as completely formalized.
+Paper titles open the PDF. Each manuscript directory contains a citation, build instructions, source and finite checks. [Lean formalization](lean/README.md) proves all three main statements of the fixed-tolerance window paper. [Supplementary Lean proofs](lean/extension/README.md) also cover the companion’s exact main target predicates and the window paper’s stronger Appendix A assertion.
 
 <table>
 <thead><tr><th>Result</th></tr></thead>

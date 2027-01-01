@@ -33,7 +33,7 @@ I would be grateful for references to earlier or related work and for any correc
 
 [`Vale.sharpTransitionWindow`](lean/Vale/WindowResults.lean#L56) combines all three statements. The [formalization catalogue](lean/formalization.yaml) records the proof dependencies. The [alignment test](lean/Tests/ExactTargetAlignment.lean) compares eleven definitions with a separately named target. The challenge files deliberately leave proof slots open. The solutions do not import them.
 
-The Lean proofs cover Theorems 1–3. Appendix A's stronger product statement and the companion paper fall outside that scope. Both manuscripts await external peer review.
+The original Lean proofs cover Theorems 1–3. The [supplementary Lean proofs](lean/extension/README.md) now also prove Appendix A’s stronger product statement and the companion paper’s seven exact target predicates, including growing-tolerance and existence results. Both manuscripts await external peer review.
 
 ## Reproduce
 
@@ -52,6 +52,8 @@ python3 -B -S check.py
 ```
 
 For module-by-module kernel replay, use `python3 -B -S check.py --replay` in `lean/`. See the [replay notes](lean/audit/README.md) for the umbrella module, negative controls and the separate Comparator check.
+
+For the new supplementary proofs, follow the [extension reproduction instructions](lean/extension/README.md).
 
 ## Papers and citation
 

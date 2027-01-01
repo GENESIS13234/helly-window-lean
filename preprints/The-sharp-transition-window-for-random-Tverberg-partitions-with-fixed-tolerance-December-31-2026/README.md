@@ -44,7 +44,7 @@ python3 -B -S verification/code/window.py
 
 The program compares deletions and site occupancies on 15,949 words. It compares ordered cuts with direct interval checks on 25,377 words, tests 72 finite width inequalities and checks 330 choices in a one-dimensional recombination example. The 5,538 budget and rounding comparisons use floating-point arithmetic.
 
-Compare against the [recorded output](verification/data/expected.txt). The last line of a successful run is `Finite checks PASS. No inference of asymptotics from experiments.`. The checks include numerical diagnostics and do not certify the asymptotic theorems. The [Lean project](../../lean/README.md) verifies all three main theorems of this fixed-tolerance paper, including the exact quantile location, tail estimates and global deterministic test theorem. The Python checks remain separate finite diagnostics.
+Compare against the [recorded output](verification/data/expected.txt). The last line of a successful run is `Finite checks PASS. No inference of asymptotics from experiments.`. The checks include numerical diagnostics and do not certify the asymptotic theorems. The [Lean project](../../lean/README.md) verifies all three main theorems of this fixed-tolerance paper, including the exact quantile location, tail estimates and global deterministic test theorem. The Python checks remain separate finite diagnostics. The stronger Appendix A product statement is now also available as a [supplementary Lean proof](../../lean/extension/README.md).
 
 Two additional programs test geometry and occupancy bounds by different methods.
 
