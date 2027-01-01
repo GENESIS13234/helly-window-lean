@@ -14,4 +14,4 @@
 
 核验关键：固定 Lean 4.34.1、固定 mathlib；72 条声明公理报告只含 `propext`、`Classical.choice`、`Quot.sound`。实际主证明无 `sorry`、`admit` 或额外公理。独立挑战允许三个题面占位符，不进入解答依赖。数值对照与一般证明严格区分。
 
-旧的部分核验记录保留在 audit 下，历史的 45 个 Comparator 声明不是三条完整主定理的记录。复跑请使用 [README](README.md) 和新的严格 Comparator 题面。伴随论文、可选附录的更强产品定理和首创性判定不在本版完整形式化的承诺之内。没有外部发布，也不是期刊同行评审。
+旧的部分核验记录保留在 audit 下，历史的 45 个 Comparator 声明不是三条完整主定理的记录。复跑请使用 [README](README.md) 和新的严格 Comparator 题面。本页仅记录 v0.5.0 的固定容忍度核验。后续[补充证明](extension/README.md)已覆盖伴随论文的七项精确目标命题和附录 A 的更强产品定理。形式化不等于首创性判定或期刊同行评审。

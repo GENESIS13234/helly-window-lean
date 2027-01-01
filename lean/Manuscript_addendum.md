@@ -10,4 +10,4 @@ The independent mathematical review identified three useful clarifications in th
 
 The checked proof also substitutes independent arguments in some sections. The inner approximation is proved inductively using rank estimates for ordered affine functions; the finite hull representation is constructed by Fourier–Motzkin elimination; the good-split control uses a second-moment union bound and permits a coarser polynomial count of tests, while retaining the summable weighted dyadic cost. Detailed exact statements and their verified dependency chain are included in the [proof map](README.md).
 
-The complete formalization concerns Theorems 1–3 of this fixed-tolerance paper, not the optional Appendix A product assertion, the companion manuscript on growing tolerance, or novelty/priority of the results.
+This addendum records the earlier formalization of Theorems 1–3 of the fixed-tolerance paper. The [supplementary proofs](extension/README.md) now cover the stronger Appendix A product assertion and the exact companion main target predicates. Neither release certifies novelty or priority.
