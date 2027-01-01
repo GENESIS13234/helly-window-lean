@@ -1,0 +1,11 @@
+theorem 1: identical SHA256 7f32286ad899352e7ab6d4382cf958140a01fc9080798bb7943f14242054ca3b
+theorem 2: identical SHA256 d49a7d057bde2d8e4db85919161ebda419dc0dbb4cb2fe7d3cac4c0371212fc0
+theorem 3: identical SHA256 18ebd2d0a5e534312631a738fb06caad20aa5a87d4b2ce36db96d41b6e597e9d
+lemma 1: identical SHA256 918bdc463ea7ca0b09de957dbe5c1541dc53a8e7be06efad924e299e69cdab16
+lemma 2: identical SHA256 324d282fc310571a1e5c5e77fc2c68cd1c85bd07da4996f2a37c48d81eab5f31
+lemma 3: identical SHA256 b85bdfb0deeb8256ff13ff867054cf3c924c426504a6423a001e66a1cdaba83d
+lemma 4: identical SHA256 1ccf871de3902b35c9f1815de93d5a26eac02475393af61637369a631f166348
+All original labels preserved.
+Every original Lean directory file unchanged.
+Every original preprint directory file unchanged.
+No new statement modifications or derived Lean claims.

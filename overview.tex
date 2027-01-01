@@ -1,0 +1,68 @@
+% Compile with pdfLaTeX twice. Relative links assume the original directory layout.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm,headheight=12pt,headsep=6mm,footskip=9mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,mathpazo,ragged2e,xcolor,fancyhdr,lastpage}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[expansion=false]{microtype}
+\definecolor{grayink}{gray}{.38}
+\definecolor{greenink}{HTML}{275B59}
+\usepackage[unicode,bookmarksopen,colorlinks,linkcolor=greenink,urlcolor=greenink,filecolor=greenink,runcolor=greenink,pdfauthor={Aster Vale},pdfdisplaydoctitle=true,pdftitle={Mathematics Research Catalog},pdfsubject={One result family in two manuscripts}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{grayink}1 result family\quad\textperiodcentered\quad 2 manuscripts}
+\fancyfoot[R]{\footnotesize\thepage\enspace/\enspace\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\addvspace{15pt}{\large\bfseries #1\par}\nobreak\vspace{6pt}}
+\newcommand{\guide}[2]{\par\noindent\begin{minipage}{\linewidth}\RaggedRight
+{\bfseries #1\par}\vspace{3pt}#2\par\end{minipage}\par}
+\newcommand{\Win}{preprints/The-sharp-transition-window-for-random-Tverberg-partitions-with-fixed-tolerance-December-31-2026/paper.pdf}
+\newcommand{\Helly}{preprints/The-Helly-number-as-a-threshold-for-random-Tverberg-partitions-December-31-2026/paper.pdf}
+\begin{document}
+\pdfbookmark[0]{Research catalog}{summary}
+{\small\scshape Mathematics\hfill Aster Vale\par}
+\vspace{5pt}
+{\LARGE\bfseries Mathematics Research Catalog\par}
+\vspace{4pt}
+{\small 2 manuscripts in 1 result family\hfill December 31, 2026\par}
+\vspace{7pt}
+{\small Two papers on the same random partition problem. The first treats a fixed deletion budget. The companion also studies growing budgets and the existence of a successful partition.\par}
+\vspace{8pt}\hrule height .35pt
+\heading{Contents}
+\hyperlink{convex}{Convex and metric geometry}\hfill\pageref*{convex}\par
+\vspace{15pt}
+\hypertarget{convex}{}\label{convex}
+\pdfbookmark[0]{Convex and metric geometry}{geometry}
+{\fontsize{15}{18}\selectfont\bfseries Convex and metric geometry\par}
+\vspace{9pt}
+\pdfbookmark[1]{001. Random Tverberg partitions}{family}
+{\fontsize{10.5}{12.6}\selectfont\RaggedRight
+\textbf{\textcolor{grayink}{001.}\enspace Random Tverberg partitions with tolerance.}
+Independently assign each labelled point to one of $r$ groups, uniformly. After any deletion of at most $t$ labels, the surviving convex hulls must meet in the prescribed set $E$. The common point may depend on the deletion. How many labels guarantee a given success probability for every input?\par}
+\vspace{3pt}
+{\fontsize{8.5}{10}\selectfont
+\href{\Win}{Fixed tolerance and the transition window}\enspace\textperiodcentered\enspace
+\href{\Helly}{Helly thresholds and growing tolerance}\enspace\textperiodcentered\enspace
+\href{reasoning_traces/random-tverberg-partitions.pdf}{Proof guide}\par}
+\heading{Manuscripts}
+\guide{\href{\Win}{The sharp transition window for random Tverberg partitions with fixed tolerance}}{Let $h$ be the finite Helly number of $E$. For each fixed success probability $0<\rho<1$ and each fixed tolerance $t$, the worst-case threshold is}
+\[
+ n_\rho(E,r,t)=hr\log r+tr\log\log r+O_{h,t,\rho}(r).
+\]
+{\RaggedRight The gap between any two fixed, distinct success quantiles has order $r$. The key geometric step selects boundedly many tests per scale from a family of halfspace covers. See Theorems 1 and 3.\par}
+\vspace{13pt}
+\guide{\href{\Helly}{The Helly number as a threshold for random Tverberg partitions}}{The companion recovers $h$ from a zero-tolerance limit. For a separate question, let $N(t,d,r)$ count the labels needed to guarantee \emph{some} successful colouring of any input in $\mathbb R^d$. For fixed $d\ge2$ and large $t$, the paper gives, uniformly over $r\ge2$,}
+\[
+ N(t,d,r)=rt+\Theta_d\!\left(r\,t^{(d-1)/(2d)}\right).
+\]
+{\RaggedRight The argument uses a counting estimate near the existence threshold. See Corollary 4, Section 5 and Sections 6--8.\par}
+\heading{Review status}
+{\small\RaggedRight Lean 4 verifies Theorems 1--3 of the fixed-tolerance paper, including the threshold and probability bounds. Appendix A and the companion paper are outside this scope. Both AI-assisted manuscripts await external review.\par}
+\vfill
+\hrule height .35pt\vspace{6pt}
+{\footnotesize\color{grayink}\RaggedRight The links above use the repository's relative paths. On GitHub, use the manuscript map in \texttt{CONTENTS.md} if your PDF viewer disables local links.\par}
+\end{document}

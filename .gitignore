@@ -1,0 +1,16 @@
+.lake/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.aux
+*.fls
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+!lean/audit/comparator-strict.log

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "For the main theorem cite the preprint below. For the verification code cite this repository version."
+title: "Helly Window — Lean proofs for random Tverberg partitions"
+type: software
+authors:
+  - family-names: Vale
+    given-names: Aster
+version: "0.5.4"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "The sharp transition window for random Tverberg partitions with fixed tolerance"
+  authors:
+    - family-names: Vale
+      given-names: Aster
+  year: 2026
+  notes: "Preprint, December 31 edition. Readability revision v0.5.2."

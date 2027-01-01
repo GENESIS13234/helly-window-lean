@@ -1,0 +1,5 @@
+E= ((0, 0),) r= 2 n<= 8 h= 1 colour/config/tol cases= 1533 site_formula_checks= 1533 width_checks= 24 nonvacuous_width_checks= 15
+E= ((0, 0), (2, 0), (5, 0)) r= 3 n<= 7 h= 2 colour/config/tol cases= 317388 site_formula_checks= 0 width_checks= 21 nonvacuous_width_checks= 3
+E= ((0, 0), (1, 0), (0, 1)) r= 4 n<= 5 h= 3 colour/config/tol cases= 78279 site_formula_checks= 78279 width_checks= 15 nonvacuous_width_checks= 0
+E= ((0, 0), (2, 0), (2, 2), (0, 2)) r= 3 n<= 6 h= 4 colour/config/tol cases= 234966 site_formula_checks= 234966 width_checks= 0 nonvacuous_width_checks= 0
+E= ((0, 0), (2, 0), (2, 2), (0, 2), (1, 1)) r= 5 n<= 4 h= 3 colour/config/tol cases= 145578 site_formula_checks= 0 width_checks= 12 nonvacuous_width_checks= 0

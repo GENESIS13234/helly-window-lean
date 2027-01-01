@@ -1,0 +1,481 @@
+% Aster Vale, manuscript edition of December 31, 2026. Run pdfLaTeX twice.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,centering,textwidth=6.25in,textheight=8.85in,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[bookmarksnumbered,pdfencoding=auto,hidelinks]{hyperref}
+\hypersetup{pdflang={en-US},pdfdisplaydoctitle=true,pdfauthor={Aster Vale},pdftitle={The Helly number as a threshold for random Tverberg partitions},pdfsubject={Family 001. Unrefereed research draft}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2.25em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+
+\title[The Helly number and random Tverberg partitions]{The Helly number as a threshold for random Tverberg partitions}
+\author{Aster Vale}
+\date{December 31, 2026, revision 0.2.0}
+\begin{document}
+\pdfbookmark[1]{Title and abstract}{front}
+\begin{abstract}
+For a nonempty set $E$ of finite Helly number $h$, assign each of $n$ labelled points of $E$ independently to one of $r$ colours, uniformly. Require a common point in $E$ of the colour hulls after every deletion of at most $t$ labels. At zero tolerance the worst-case sample threshold is asymptotic to $h r\log r$. More generally, at large binomial rate $J$ the negative logarithm of the smallest success probability agrees, up to polynomial factors in $2+J$, with $\min\{r e^{-J/h},r^h e^{-J}\}$. For real Euclidean space a separate argument near the existence threshold determines the exponent up to constant factors and makes the tolerance correction linear in $r$.
+\end{abstract}
+\maketitle
+
+\section{The probability and the two scales}
+Write $P=(p_1,\ldots,p_n)$, allowing repetitions. A colouring succeeds if,
+for every set of at most $t$ deleted labels, the convex hulls of the remaining colour classes have a common point.
+The point may change with the deletion. An empty class means failure.
+Set
+\[
+ p(P)=\PP(\text{success}\mid P),\qquad
+ p_*=\min_{P\in(\R^d)^n}p(P),\qquad L_*=-\log p_*.
+\]
+All logarithms are natural unless marked otherwise, with $-\log 0=+\infty$. There are $r^n p(P)$ ordered successful colourings, or $r^n p(P)/r!$ unordered partitions. We use independent labels with no requirement of equal class sizes. The minimum is attained since the range is finite. Requiring affine general position leaves it unchanged. Each failed colouring has a fixed witnessing deletion. For nonempty surviving hulls, their product has strictly positive distance from the diagonal. This persists under small perturbations, simultaneously for finitely many witnesses.
+
+We first prove the Euclidean case. Section~\ref{sec:helly} gives the general result and a short independent proof at zero tolerance. Fix $d\ge1$, $r\ge2$, $n\ge1$ and an integer $t\ge0$. Put $a=d+1$, $m=n/r$ and $s=m-t$. For $t\le m$ define
+\begin{equation}\label{eq:J}
+ J=nD(t/n\,\|\,1/r)=t\log(t/m)+(n-t)\log((n-t)/(n-m)),
+\end{equation}
+with $0\log 0=0$. Here $D$ is relative entropy of Bernoulli laws.
+If $s<1$ success is impossible. Constants indexed by $d$ are independent of $r,n,t$.
+
+\begin{theorem}[Large deviations]\label{th:main}
+There are $C_d,J_d>0$ such that whenever $t\le m$ and $J\ge J_d$, writing $R=r e^{-J/a}$ and $Q=2+J$, we have
+\begin{equation}\label{eq:main}
+ Q^{-C_d}\min\{R,R^a\}\ \le\ L_*\ \le\
+ Q^{C_d}\min\{R,R^a\}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Threshold]\label{cor:threshold}
+For $t\le m$, as $r\to\infty$, for some $B_d>0$,
+\[
+\begin{array}{rll}
+ J\ge a\log r+B_d\log\log r &\Longrightarrow& p_*\to1,\\
+ J\le a\log r-B_d\log\log r &\Longrightarrow& p_*\to0 .
+\end{array}
+\]
+The second assertion is witnessed by clusters near the vertices of a simplex.
+For $t=0$ the leading sample threshold is $(d+1)r\log r$.
+If $t/\log r\to\infty$, the leading excess $m-t$ at the threshold is $\sqrt{2(d+1)t\log r}$.
+\end{corollary}
+These last two statements mean that multiplying the displayed leading scale by $1+\eps$ or $1-\eps$ gives the two limits for each fixed $0<\eps<1$. Indeed $J=-n\log(1-1/r)$ at zero tolerance, and $J\sim s^2/(2m)$ for $s=o(m)$ and $r\to\infty$.
+The bounded-$J$ case follows from the simplex estimate below. The bounds do not identify a limiting profile in the window.
+Along $J/\log r\to\theta$ with $0<\theta<a$ we get $p_*=\exp[-r^{1-\theta/a+o(1)}]$.
+For $\theta>a$ finite, $1-p_*=r^{a-\theta+o(1)}$.
+
+\begin{theorem}[Small deviations]\label{th:small}
+Let $d\ge2$ and $\alpha=(d-1)/(2d)$. For each fixed $D_0\ge1$, there are positive constants $A,c,C,m_0$ depending only on $d,D_0$ such that, for every $r\ge2$, $m\ge m_0$ and
+\[
+ A m^\alpha\le s\le D_0\sqrt m,\qquad U=(m/s^2)^d,
+\]
+we have $c rU\le L_*\le C rU$.
+For $n$ independent uniform points in $[0,1]^d$, the same bounds hold for $-\log p(P)$ simultaneously for every such $r,t$, with probability at least $1-e^{-c'n}$ for all large $n$.
+\end{theorem}
+The two ranges overlap on choosing a large fixed $D_0$, since $J\ge s^2/(2m)$ and $J\le C s^2/m$ when $s\le m/2$. No estimate of this kind is claimed for all $s<A m^\alpha$.
+
+\begin{corollary}[Existence, uniform in the number of parts]\label{cor:exist}
+For $d\ge2$ let $N(t,d,r)$ be the least $n$ for which every configuration admits a successful colouring. For all large $t$, uniformly for $r\ge2$,
+\[
+ N(t,d,r)=rt+\Theta_d(r t^\alpha).
+\]
+\end{corollary}
+
+\paragraph{Context.} Numbering follows the cited preprints.
+Sober\'on \cite[Theorem 6.4]{S} bounds the tolerance of random partitions for arbitrary input.
+De Loera and Hogan \cite[Corollary 2.8]{DH} study random allocations for a balanced sampling law.
+Dutta and Pisula \cite[Lemma 3]{DP} use a random colouring at zero tolerance.
+Lopez and Sober\'on \cite[Theorem 1 and Remark 1]{LS} give $rt+\Theta_{d,r}(t^\alpha)$ for existence.
+Our focus is the worst-case probability with growing $r$. Section~\ref{sec:small} builds on the two-colour counting argument from earlier unpublished notes on tolerant Radon partitions. We give the required argument here as well.
+The large-deviation proof does not use that project.
+We have not established publication priority or obtained formal verification of the results in this note.
+
+\section{A geometric witness and two probability estimates}\label{sec:technical}
+Write $\cH$ for all closed affine halfspace traces, including the empty and full trace. On a finite list of points ties can be included by shifting the intercept. Write $X_i(H)$ for the number of labels of colour $i$ in $H$ before deletion.
+
+\begin{lemma}[Short witness]\label{lem:witness}
+If a colouring fails, some set $S$ of at most $a$ colours has halfspaces $H_i$, $i\in S$, covering all labels and satisfying $\sum_{i\in S}X_i(H_i)\le t$.
+\end{lemma}
+\begin{proof}
+Choose a witnessing deletion. An emptied colour alone works, with the full trace.
+Otherwise Helly's theorem gives $k\le a$ surviving hulls with empty intersection. The product of these compact convex hulls is strictly separated from the diagonal.
+Thus there are vectors $u_i$ with $\sum u_i=0$ such that the minima $b_i$ of $u_i\cdot x$ on the respective hulls satisfy $\sum b_i>0$. Indeed one can project the product onto the orthogonal complement of the diagonal and take its nearest point to zero as normal.
+The functions $f_i(x)=u_i\cdot x-b_i+\sum_j b_j/k$ sum to zero and are strictly positive on their own surviving hulls. The halfspaces $f_i\le0$ cover space, and every hit in its own colour has been deleted.
+\end{proof}
+
+For halfspaces on $N$ fixed labels we use the following uniform estimates. Distances count differing labels. There is a $\delta N$-net of actual traces of size at most $C_d\delta^{-d}$ for $0<\delta\le1$.
+Indeed the trace count on $l$ points is at most $2\sum_{j=0}^d\binom{l-1}{j}$ for $l\ge1$, by the hyperplane arrangement recursion after homogeneous lifting. We recall the packing argument \cite{H} to keep the exponent explicit.
+
+Take a $\delta N$-separated family of $M$ traces, with strict separation, and project onto $l$ positions sampled without replacement, weighting each distinct restriction by its multiplicity.
+The graph of restrictions at distance one has total edge weight at most $v M$, where each edge has weight the smaller endpoint weight and $v=d+1$ bounds the VC dimension.
+For unweighted families the edge bound follows by induction, splitting at a coordinate. The union of the two layers has VC dimension at most $v$, their intersection at most $v-1$, and the latter counts the crossing edges. Within-layer edges are bounded by the sum of the two new edge counts. Summing the unweighted bound over integer weight levels gives the claim.
+Now expose $l-1$ positions first. A class of size $b$ split into $b_0,b_1$ by the last position contributes at least $b_0 b_1/b$ along that direction. Its expectation is at least $\delta(b-1)/2$ by summing over unordered pairs in the class.
+By exchangeability $l\delta(M-\E M_{l-1})/2\le vM$, where $M_{l-1}$ counts distinct restrictions. Take $l=\lceil4v/\delta\rceil$ and apply the trace count, or use the full trace count if $l>N$. A maximal separated family is a net.
+
+\begin{lemma}[Uniform sampling bounds]\label{lem:vc}
+Let $Y_j$ be independent centred variables of range length at most two on $N$ sites.
+For $u\ge1$ and a net as above, take representatives $\pi H$ within distance $\delta N$. Except with probability $C_d e^{-u}$,
+\begin{equation}\label{eq:chain}
+ \sup_H\left|\sum_j Y_j(\one_H-\one_{\pi H})(j)\right|
+ \le C_d\sqrt{N\delta(u+\log(2/\delta))}.
+\end{equation}
+In particular $\sup_H|\sum_{j\in H}Y_j|\le C_d\sqrt{Nu}$ with the same exception.
+If labels are retained independently with probability $p$ and $V=Np\ge u$, then with exception at most $C_d e^{-u}$,
+\begin{equation}\label{eq:sample}
+ \sup_H\big||H\cap{\rm retained}|-p|H|\big|\le C_d\sqrt{Vu}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Chain nets of radii $N\delta 2^{-j}$ until exact. At step $j\ge1$ the two representatives differ on at most $3N\delta 2^{-j}$ sites and the number of pairs is at most $C_d(2^j/\delta)^{2d}$. Hoeffding's inequality and a union bound give the increment bound
+$C_d\sqrt{N\delta 2^{-j}(u+j+\log(2/\delta))}$ with exception $C_d e^{-u-j}$. Sum the series. For the full supremum start at the empty trace at radius $N$.
+For the thinning assertion, compare to an independent copy. If a chosen trace violates the bound by a factor two, the copy has deviation below the original bound on that trace with conditional probability at least $1/2$, by Chebyshev. The difference of the two samples has at most $C V$ nonzero terms except with probability $e^{-u}$ by the binomial tail. Conditional on their locations the signs are independent and fair. Apply the preceding full supremum estimate on these locations.
+\end{proof}
+
+\section{The binomial rate controls the whole halfspace class}
+Assume throughout this section that $J$ is sufficiently large. Put
+\[
+ \lambda=\min\left\{\log\frac{n-t}{(r-1)t},\ \log Q\right\},
+ \qquad \eta_b=-b\log\left(1-\frac{1-e^{-\lambda}}{b}\right),\quad b\ge2,
+\]
+taking the first argument as infinity for $t=0$. The function $\eta_b$ decreases with $b$, by the power series of $-\log(1-x)$. Uniformly for $b\ge2$,
+\begin{align}
+ J-C &\le\eta_r m-\lambda t\le J,\label{eq:clip}\\
+ \eta_b\sqrt m&\le C\sqrt J,\quad
+ \lambda\sqrt m\le C\sqrt J\log Q,\quad
+ 0\le(\lambda-\eta_b)m\le C J\log Q.\label{eq:size}
+\end{align}
+Indeed $s^2/(2m)\le J\le 2m$ by integrating the second derivative in $t$ and bounding by the endpoint at zero. The first argument of the minimum is the optimum in the binomial Chernoff bound. When clipped, $t/m\le 2/Q$, so $m=O(J)$, and replacing the optimal $\eta_r$ by its clipped value costs at most $2m/Q$, while the term $-\lambda t$ increases. For $m\le8J$ use $\eta_b\le\min\{2,\lambda\}$.
+Otherwise $t\ge m/2$, $\lambda\le 4s/m$ and $\lambda-\eta_b\le\lambda-1+e^{-\lambda}\le\lambda^2/2$.
+
+\begin{lemma}[One colour, all halfspaces]\label{lem:single}
+On any $N$ fixed points with $m/2\le N/b\le2m$, $b\ge2$, retain each point independently with probability $1/b$. Write $X(H)$ for retained counts. For $0\le u\le J$,
+\[
+ \PP\left(\sup_{H\in\cH}
+  \left[\eta_b |H|/b-\lambda X(H)\right]\ge u\right)
+ \le Q^{C_d}e^{-u}.
+\]
+\end{lemma}
+\begin{proof}
+Set $h=\min\{b,\lceil Q^4\rceil\}$. First put each point in a pilot sample $A$ with probability $h/b$, then keep each sampled point with probability $1/h$.
+With exception at most $C_d e^{-3J}$ we have $|A|\le 4mh$ and
+\begin{equation}\label{eq:pilot}
+ \eta_b|H|/b\le\eta_h |A\cap H|/h+C_d\quad\text{for every }H.
+\end{equation}
+For $h=b$ this is immediate. Otherwise apply \eqref{eq:sample} with $u=3J$ and use $\eta_b\sqrt{mJ/h}\le C J/\sqrt h$ and $\eta_h\ge\eta_b$.
+
+Condition on such a sample. At each fixed trace $T$ on $A$ let
+$Z(T)=\eta_h |T|/h-\lambda X(T)$. We have $\E(e^{Z(T)}\mid A)=1$ exactly.
+Take the net of Lemma~\ref{lem:vc} on $A$ at $\delta=Q^{-8}$.
+The centred scores have increments given by $-\lambda$ times centred count increments. Thus, by \eqref{eq:chain} with $u=3J$, the maximum difference of a score from its representative is at most
+\[
+ C_d\lambda\sqrt{mh\delta J}+4(\lambda-\eta_h)m\delta\le C'_d
+\]
+except with conditional probability $C_d e^{-3J}$. The second term accounts for the difference of the means. The bound follows from \eqref{eq:size}. An empty pilot has only the zero score. There are at most $C_d Q^{8d}$ representatives. Markov's inequality for their exponentials and \eqref{eq:pilot} give the result. In particular, the net costs a polynomial in the rate even when $m$ is arbitrarily large.
+\end{proof}
+
+\paragraph{Failure above the threshold.}
+For the original colouring let
+$Z_i=\sup_H[\eta_r|H|/r-\lambda X_i(H)]\ge0$.
+By Lemma~\ref{lem:witness}, failure gives
+\[
+ \sum_{i\in S} Z_i\ge\eta_r m-\lambda t\ge J-C,\qquad |S|\le a.
+\]
+For distinct colours the events $Z_i\ge u_i$ have joint probability at most the product of their probabilities. To see this, at one label let $f,g$ be increasing functions on disjoint sets of one-hot indicator coordinates. Their covariance is the negative product of their expected increments from the zero vector, since both increments cannot be nonzero together. This property tensorizes over independent labels by conditioning on one label and applying induction to conditional expectations. It also applies to two decreasing functions by negation, then to products of nonnegative decreasing functions by induction. Each event above is decreasing in its colour indicators.
+
+Cap each $Z_i$ at $J$ and round down to an integer. A witnessing sum remains at least $J-C-a$. Sum the product tail estimate of Lemma~\ref{lem:single} over at most $Q^a$ rounded vectors for each of at most $C_d r^a$ choices. This gives
+\begin{equation}\label{eq:fail}
+ 1-p_*\le Q^{C_d}r^a e^{-J}=Q^{C_d}R^a.
+\end{equation}
+
+\section{When success is rare}
+A union bound for failure is insufficient in this range. We will instead produce many successful colourings by first balancing blocks of colours.
+
+\begin{lemma}[Splitting a tree]\label{lem:tree}
+Start with $r$ colours at the root and recursively split their sets into halves, rounded either way, stopping at any fixed frontier of the tree. At a node of $\ell$ colours, independently send each of its $N$ points to a child of $q$ colours with probability $q/\ell$. Suppose that, when $m\ell/2\le N\le 2m\ell$, a split with error at most $C_0\sqrt{N/K}$ on every halfspace relative to its conditional mean has probability at least $e^{-V}$.
+Here $K\ge1$. If $m$ is sufficiently large in terms of $C_0$, with probability at least $e^{-V(f-1)}$ for $f$ frontier nodes, every reached node $A$ of $\ell$ colours satisfies
+\begin{equation}\label{eq:tree}
+ \sup_H\big||A\cap H|-\ell |H|/r\big|\le C_1\sqrt{m\ell/K}.
+\end{equation}
+We identify nodes with their sets of labels in this formula.
+\end{lemma}
+\begin{proof}
+Expose splits from the root down. A local error at a parent of $l$ colours, on entering its child of $q$ colours, is multiplied by $\ell/q$ at a descendant of size $\ell$. Since $q\ge l/3$ and the sizes grow at least geometrically by a factor $3/2$ going upwards, the accumulated error is at most
+$3C_0\sqrt{2m/K}\,\ell\sum_{l}l^{-1/2}\le C_1\sqrt{m\ell/K}$, summing over the ancestors. Taking the full trace preserves the size hypothesis inductively. There are $f-1$ splits. The conditional bounds multiply.
+\end{proof}
+
+\paragraph{Proof of the upper bound for $L_*$.}
+Fix a sufficiently large constant $D=D(d)$ and put
+$b_0=\lfloor e^{J/a}Q^{-D}\rfloor$. Increase $J_d$ so that $b_0\ge J^4$.
+If $r<b_0$, equation~\eqref{eq:fail} gives $1-p_*\le1/2$ and the required estimate follows from $-\log p_*\le2(1-p_*)$.
+
+Otherwise split until each block has size $b\in[b_0,2b_0)$, using Lemma~\ref{lem:tree} with $K=1$ and constant $V$ by the full supremum estimate of Lemma~\ref{lem:vc}. This costs at most $C_d r/b_0$ in negative log probability. Conditional on any such allocation, independently colour the points inside each block uniformly with its $b$ colours. This two-stage experiment, before imposing any events, gives the original iid law.
+
+For any colour $i$ of a block $A$ we have
+\[
+ Z_i\le \sup_H\{\eta_b|A\cap H|/b-\lambda X_i(H)\}
+       + C_1\eta_r\sqrt{m/b}.
+\]
+Here $\eta_b\ge\eta_r$ and the last error is bounded by $C_d\sqrt{J/b}$.
+Require $Z_i<(J-C-1)/a$ for every colour, with $C$ as in \eqref{eq:clip}. This suffices for success by the witness inequality. By Lemma~\ref{lem:single} the conditional probability of violating any requirement in a fixed block is at most
+$2b_0 Q^{C'_d}e^{-J/a}\le1/2$ for large enough $D$. The constants in the single-colour estimate are independent of $D$. Independence across blocks now gives
+\[
+ L_*\le C_d r/b_0\le C'_d Q^D R .
+\]
+When $R<1$, use $r\ge b_0$ to get $R\ge Q^{-D}/2$, hence $R\le(2Q^D)^{a-1}R^a$. This proves the required upper bound in both ranges.
+
+
+\paragraph{The matching obstruction.}
+Distribute labels as equally as possible over the $a$ vertices of a simplex. The hulls are faces, so intersect exactly when they share a vertex. The minimum cost to kill all common vertices is therefore $\sum_{j=1}^a\min_i X_{ij}$ where $X_{ij}$ counts colour $i$ at vertex $j$. Failure occurs in particular if each vertex has a colour of size at most $k=\lfloor t/a\rfloor$.
+
+\begin{lemma}[One vertex]\label{lem:binom}
+For $N=\lceil n/a\rceil$, $Y\sim\mathrm{Bin}(N,1/r)$ and $0\le t\le m$,
+\[
+  \PP(Y\le k)\ge c\,(2+J)^{-C}e^{-J/a}
+\]
+with absolute constants.
+\end{lemma}
+\begin{proof}
+Write $\mu=N/r$, $x=t/a$, $D_N(z)=ND(z/N\,\|\,1/r)$. Then
+$D_N(x)\le J/a+\log 2$, since the derivative with respect to $N$ at fixed $x$ is $\log((1-x/N)/(1-1/r))\le\log2$.
+The rounding cost is at most
+$\int_k^x\log(2\mu/z)\,dz\le 1+\log_+(2\mu/(k+1))$,
+where $\log_+z=\max(0,\log z)$. Indeed the mean of $\log((k+1)/z)$ on $[k,k+1]$ is at most one.
+If $x<\mu/2$, then $\mu\le8D_N(x)$. Otherwise $k+1\ge\mu/2$. In either case $B=D_N(k)\le J/a+C\log Q$.
+
+For $k=0$ the zero mass equals $e^{-B}$. For $k\ge1$ tilt to $\mathrm{Bin}(N,k/N)$.
+The integer interval $[k-\sqrt{k/(1+B)},k]$ has tilted mass at least $c/\sqrt{1+B}$. Indeed each integer in it has mass at least $c/\sqrt k$ by Stirling's bounds, since $k\le N/2$ and $ND(z/N\,\|\,k/N)\le (z-k)^2/[k(1-k/N)]\le2$ there. The case $z=0$ in this interval has $k=1$ and follows directly.
+At $z=k-v$ the log likelihood of the original law relative to the tilted law is
+\[
+ -B-v\log\frac{\mu(N-k)}{k(N-\mu)}.
+\]
+The extra cost is bounded. Put $y=k/\mu$. Then
+$B\ge\mu(1-y+y\log y)$ and the logarithm is at most $\log(1/y)+1-y$, since $\mu\le N/2$. The quotient
+$y(\log(1/y)+1-y)^2/(1-y+y\log y)$ is bounded on $(0,1)$ by its endpoint limits and continuity. At $y=1$ there is no cost. This proves the lemma.
+\end{proof}
+
+At each vertex the probability of a low count in a given colour is at least the lemma's bound by adding trials if necessary. The probability that every colour exceeds $k$ is at most the product of the marginal probabilities by the one-hot argument applied to increasing events. The vertices use disjoint sets of labels. Hence
+\begin{equation}\label{eq:simplex}
+ 1-p_*\ge [1-\exp(-c Q^{-C} R)]^a .
+\end{equation}
+For $y=c Q^{-C}R\le 2\log(2a)$, use $L_*\ge1-p_*\ge c_d y^a$.
+Above that value $p_*\le a e^{-y}$, so $L_*\ge y/2$. This completes Theorem~\ref{th:main}. Equations \eqref{eq:fail} and \eqref{eq:simplex} give Corollary~\ref{cor:threshold} since the exponential dominates any power of $Q$ beyond the window.
+
+\section{Recovering the Helly number from random partitions}\label{sec:helly}
+
+The coefficient $d+1$ in the transition can be recovered without using the dimension as a parameter. Let $E$ be a nonempty subset of any finite-dimensional real affine space. Input points must belong to $E$, labels can repeat a position, and the common point after each deletion must belong to $E$ as well. Intersect the ordinary convex hulls with $E$ for this test. Denote the worst success probability by $p_E$. There is no general-position requirement in this model.
+
+The Helly number $h(E)$ is the least positive integer $h$ such that every finite family of convex sets whose intersection misses $E$ has a subfamily of size at most $h$ with the same property. Allow the empty convex set. Set $h(E)=\infty$ if there is no bound. One obtains the same number using closed halfspaces alone. Indeed, in a minimal infeasible family $C_1,\dots,C_k$ choose
+\[
+ z_i\in E\cap\bigcap_{j\ne i} C_j,\qquad z_i\notin C_i .
+\]
+Replace $C_i$ by the convex hull of the other $z_j$. Each smaller family still meets $E$. Each new polytope has a finite closed-halfspace representation, including equations as pairs of inequalities. Any infeasible subsystem must use at least one constraint from each polytope. An empty polytope can be represented by inconsistent inequalities. This proves the claimed equivalence.
+
+\begin{theorem}[Helly coefficient]\label{th:helly}
+For finite $h=h(E)$, Theorem~\ref{th:main} holds for $-\log p_E$ with $a=h$ and constants depending only on $h$. Hence for each fixed $0<\rho<1$, with $n_\rho(E,r)$ the least sample size guaranteeing $p_E\ge\rho$ at tolerance zero,
+\begin{equation}\label{eq:inverse}
+ \boxed{\displaystyle\lim_{r\to\infty}\frac{n_\rho(E,r)}{r\log r}=h(E).}
+\end{equation}
+If $h(E)=\infty$, then $p_E=0$ for every $n$, $r\ge2$ and $t\ge0$, so \eqref{eq:inverse} holds in the extended sense.
+\end{theorem}
+\begin{proof}
+First consider any minimal family of size $k$. The points $z_i$ are distinct when $k>1$. For any multiset supported on them, the deletion cost of failure equals
+$\sum_{i=1}^k\min_c X_{ic}$, with $X_{ic}$ the counts at $z_i$.
+A site retaining every colour is a common point. If each site misses some colour $c(i)$, the hull of that colour lies in $C_i$ since it uses only other sites. Thus a common point in $E$ is impossible. This also works if some sites were never used.
+For $h=\infty$ take $k\ge n$ and use distinct sites. For finite $h$ use $k=h$ and balance the site sizes. The proof of \eqref{eq:simplex} applies verbatim, establishing the lower bound on $-\log p_E$. When $h=1$, $E$ is a singleton and this is the usual occupancy experiment.
+
+For the opposite bound, $\dim\operatorname{aff}(E)\le h-1$ because the opposite faces of a simplex on affinely independent points of $E$ form a minimal infeasible family. Work in that affine span. For a failed colouring fix one witnessing deletion. Unless a colour is empty, write every surviving colour hull as a finite intersection of closed halfspaces. Take at most $h$ inequalities in the combined system already infeasible on $E$. For each represented colour take the \emph{union} of the open complements of its selected inequalities. These ranges cover $E$. A hit by a range in its own colour must be deleted and is counted once even when several inequalities are violated. If a colour was emptied the full range suffices.
+
+Consequently Lemma~\ref{lem:witness} holds with at most $h$ colours and with ranges given by unions of at most $h$ halfspaces. Include the full and empty ranges. On finite input, strict inequalities can be shifted to weak ones without changing the trace. This class has trace count at most $[C_h(l+1)^{h-1}]^h$ on $l$ positions for $h\ge2$, so has bounded VC dimension depending only on $h$. For a singleton the range class is trivial. The packing argument and Lemma~\ref{lem:vc} therefore hold with constants and net exponent depending only on $h$. Alternatively one may approximate each of the at most $h$ components at radius $\delta N/h$ and take their union.
+The proofs of Lemma~\ref{lem:single}, \eqref{eq:fail} and Lemma~\ref{lem:tree} use only these sampling bounds, polynomial net size and the witness inequality. Using the new ranges throughout those proofs gives the upper bound for $-\log p_E$ with $a=h$. No estimate from the small-deviation section is needed.
+Finally $p_E$ is nondecreasing in $n$ by coupling with a prefix, and $J=-n\log(1-1/r)$ at $t=0$. The two threshold limits give \eqref{eq:inverse}.
+\end{proof}
+
+By the mixed-integer Helly theorem of Averkov and Weismantel \cite{AW}, $E=\R^k\times\mathbb Z^l$ has coefficient $(k+1)2^l$. In particular in the plane the coefficients are $3$ for real points and $4$ for lattice points, while in dimension five they are $6$ and $32$. This comparison concerns random labelled allocations. The deterministic question of existence on discrete domains has its own literature, including \cite{DL}.
+
+\paragraph{A short independent proof of the leading coefficient.}
+The zero-tolerance part of \eqref{eq:inverse} requires no chaining or tree splits. We give it separately. Fix a set of $k\le h$ colours, and reveal only the labels allocated to these colours, leaving their individual choices hidden. The number $M$ of revealed labels has law $\mathrm{Bin}(n,k/r)$. Conditional on their identities the remaining choices on those sites are independent uniform on the $k$ colours. A witnessing system of at most $h$ inequalities, as above, forbids at least one of these colours at each site. On the revealed labels, a given system is avoided with probability at most $(1-1/k)^M$, with $0^0=1$. The number of possible systems of forbidden traces is at most $C_h(1+M)^{D_h}$ for a fixed integer $D_h$, by the trace count and the bounded number of ways to assign inequalities to colours.
+
+Write $z=1-1/k$. Weighting the binomial law by $z^M$ gives total mass $(1-1/r)^n$ and, after normalization, the distribution $\mathrm{Bin}(n,(k-1)/(r-1))$. Its fixed-order moments are bounded using factorial moments. Summing over the colour sets yields
+\[
+ 1-p_E\le C_h r^h(1+n/r)^{D_h}(1-1/r)^n .
+\]
+At $n=\lceil(h+\eps)r\log r\rceil$ this tends to zero.
+For $n=\lfloor(h-\eps)r\log r\rfloor$ with $0<\eps<h$, use the balanced minimal family above. At each site the expected number of missing colours is at least $r(1-1/r)^{\lceil n/h\rceil}\to\infty$. Its variance is at most its mean since $(1-2/r)^b\le(1-1/r)^{2b}$ for $b$ labels. By Chebyshev and a union bound, every site misses a colour with probability tending to one. This proves the limit. The longer argument gives the probability estimates on both sides and removes the polynomial dependence on $n/r$ when tolerance grows.
+
+\section{Counting close to the existence threshold}\label{sec:small}
+We include the two-colour input and explain how to keep its cost linear in the number of colours. The first part of the next lemma is the halfspace case of the entropy argument in \cite[Theorem 3.1]{B}.
+
+\begin{lemma}[Biased splits]\label{lem:biased}
+Let $d\ge2$, $K\ge1$, $h\ge C_d K^d$ and $0\le p\le1$.
+For $h$ fixed points and a subset $A$ selected by independent Bernoulli variables of parameter $p$,
+\[
+ \PP\left(\sup_H\big||A\cap H|-p|H|\big|\le C'_d\sqrt{h/K}\right)
+ \ge \exp(-C'_d K^d).
+\]
+\end{lemma}
+\begin{proof}
+First take independent fair signs. Build nets at radii $h2^{-i}$ for $i=0,1,\dots$ until exact, starting at the empty trace, and attach each trace at level $i\ge1$ to a nearest parent. Each difference vector has squared norm at most $2h2^{-i}$, with at most $C_d2^{di}$ such vectors at that level. Put $j=\lfloor\log_2 K\rfloor$. Round every inner product with the signs to the nearest multiple of
+\[
+ \Delta_i=\sqrt{h/2^j}\,2^{-|i-j|/4}.
+\]
+The entropy in bits of all rounded values together is $O_d(K^d)$.
+At $i\le j$ a rounded integer index has first absolute moment at most $1+C2^{3(j-i)/4}$, hence entropy $O(1+j-i)$ by comparison with a two-sided geometric distribution of this scale. At $i>j$ its probability of magnitude at least $l\ge1$ is at most $2\exp[-c l^2 2^{(i-j)/2}]$ by the sign tail. Its entropy is at most $C\exp[-c'2^{(i-j)/2}]$, by bounding $-p\log p$ by $C\sqrt p$ on the nonzero atoms and the zero atom contribution by the nonzero mass. Subadditivity and summation give the claim.
+
+Two independent signings have identical roundings with probability at least $2^{-C_d K^d}$ by Jensen's inequality for the collision probability. Their difference support has size at least $h/4$ except with probability $e^{-c h}$, absorbable by enlarging the initial constant. On collision, the half-difference has discrepancy at most $\sum_i\Delta_i\le C\sqrt{h/K}$ on every trace by telescoping. Conditional on any fixed difference support the nonzero signs are uniform and independent, before conditioning on collision. Thus there exists a fixed support of size at least $h/4$ on which a fraction at least $\exp(-C_d K^d)$ of the signings meet this bound.
+
+Recurse on the fixed complement. At size $h'$ use $K'=K(h'/h)^{1/d}$ so the size hypothesis persists. Once $K'<1$, finish with probability at least $1/2$ and error $C_d\sqrt{h'}$ by Lemma~\ref{lem:vc}. The empty case costs nothing. The negative log costs sum to $O_d(K^d)$ since $(K')^d=K^d h'/h$. The errors sum to $O_d(\sqrt{h/K})$ since $\sqrt{h'/K'}=\sqrt{h/K}(h'/h)^\alpha$ and $\alpha>0$. This proves the fair statement.
+
+For arbitrary $p$, assign independent binary expansions of uniform variables and compare to the binary expansion of $p$. Each fair-bit step resolves some labels, leaving those with the same prefix pending. With $h'$ pending labels use the same $K'$ as above and require a good fair split. For $K'\ge1$ the full-trace error bound leaves at most $3h'/4$ pending after enlarging the size constant. On a trace, the change in the conditional expected final count is the fair count deviation times the difference of the two conditional acceptance probabilities, of absolute value at most one. Once $K'<1$ finish directly with the remaining biased probability using the full supremum bound of Lemma~\ref{lem:vc}. Errors and costs again sum geometrically. For the adaptive costs, the product of the conditional probabilities along every good history is at least $\exp(-C_d K^d)$. Integrating this product under the process conditioned on a good split at each step gives the claimed bound. Endpoints $p=0,1$ are deterministic.
+\end{proof}
+
+\paragraph{Many successful colourings for every input.}
+Take $K=D m/s^2$ with $D\ge D_0^2$ sufficiently large.
+The condition $s\ge A m^\alpha$ gives $K^d\le D^d m/A^{2d}$, so Lemma~\ref{lem:biased} applies at every eligible internal node if $A$ is large enough. Apply Lemma~\ref{lem:tree} to individual colours, with $V=C_d K^d$.
+With probability at least $\exp(-C_d r K^d)$, each colour on every trace differs from $|H|/r$ by at most $C_1\sqrt{m/K}\le s/(2a)$.
+Any cover in Lemma~\ref{lem:witness} therefore has at least
+$m-a\,s/(2a)>t$ hits, excluding failure. This proves $L_*\le C r U$.
+
+\section{Matching upper bounds on the number of colourings}
+We give the Fourier estimate explicitly so the count is independent of any unpublished input. For two nonempty colours on $M$ labels let the signs be $+1$ and $-1$. Tolerance implies for every affine halfspace $H$
+\begin{equation}\label{eq:pair}
+ \left|\sum_j \sigma_j (2\one_H(p_j)-1)\right|\le M-2t-2 .
+\end{equation}
+Otherwise deleting at most $t$ mismatches separates the surviving colours or empties one. On a finite set the cutting hyperplane can avoid all points. Conversely strict separation after deletions implies such a violation. In particular, if the right side is $L\ge0$, then both the total signed mass and each halfspace mass have magnitude at most $L$.
+
+\begin{lemma}[Energy]\label{lem:energy}
+Let $\nu$ be a finite atomic signed measure in $[0,1]^d$ with total and halfspace masses bounded in absolute value by $L$. Put $\mu=\nu-\nu(\R^d)\delta_z$ with $z=(-1,\dots,-1)$. Then
+\[
+ \int_{\R^d}|\widehat\mu(\xi)|^2|\xi|^{-d-1}\,d\xi\le C_d L^2 .
+\]
+If $\nu$ is supported on $q^{-1}\mathbb Z^d$ for a positive integer $q$, then $\sum_x \nu(\{x\})^2\le C_d qL^2$.
+\end{lemma}
+\begin{proof}
+Along any unit direction the cumulative projected mass of $\mu$ is bounded by $2L$ and supported on an interval of length $O_d(1)$. Its distributional derivative is the projected measure. Plancherel in one variable bounds the integral of $|\widehat\mu(\rho\theta)|^2/\rho^2$ over $\rho$ by $C_d L^2$, using frequency convention $e^{-2\pi i x\cdot\xi}$. Integration over directions proves the claim. On $[-q/2,q/2]^d$, Fourier orthogonality gives unweighted integral $q^d\sum_x \mu(\{x\})^2$. Bound the weight below by $(\sqrt d\,q)^{-d-1}$.
+\end{proof}
+
+\begin{lemma}[Random pair]\label{lem:random}
+For $M$ iid uniform points of the cube, provided $A_1 M^\alpha\le L\le D_1\sqrt M$ with $A_1$ sufficiently large and $D_1$ fixed, except for a set of point lists of probability at most $e^{-c M}$, the conditional probability that fair signs obey \eqref{eq:pair} with right side replaced by $L$ is at most
+$\exp[-c(M/L^2)^d]$. The constants may depend on $d,D_1$.
+\end{lemma}
+\begin{proof}
+Choose a sufficiently small constant $\gamma>0$ depending only on dimension. If $\gamma M/L^2<2$, the full trace alone excludes a fixed positive fraction of signings, by the central limit theorem for all sufficiently large $M$. This suffices since $(M/L^2)^d$ is bounded.
+Otherwise take $q=\lfloor\gamma M/L^2\rfloor\ge2$. Tile the cube by $q^d$ equal cells $Q$.
+Fix a nonnegative smooth kernel $\phi$ of integral one supported in the ball of radius $1/10$, and put $\phi_q(x)=q^d\phi(qx)$.
+For $\nu=\sum_j\sigma_j\delta_{p_j}$ satisfying the bounds of Lemma~\ref{lem:energy}, set $w_Q=\int_Q(\mu*\phi_q)$. Plancherel and rapid decay give
+\[
+ \sum_Q w_Q^2\le q^{-d}\|\mu*\phi_q\|_2^2\le C_d q L^2,
+\]
+since $\sup_\xi |\xi|^{d+1}|\widehat{\phi}(\xi/q)|^2\le C_d q^{d+1}$. The compensating atom does not contribute inside the cube.
+
+With exception at most $e^{-c_d M}$, at least half the cells contain at least $c_d M/q^d$ points in their concentric middle half. Indeed, any specified set of at least half the cells has union of middle halves of volume at least $2^{-d-1}$. Use a binomial lower tail and a union bound over $2^{q^d}$ choices, taking $q^d/M\le\gamma^d/A_1^{2d}$ sufficiently small.
+Choose at least $c_d q^d$ of the good cells with the same index vector modulo three. Their $1/(10q)$-neighbourhoods are disjoint. Conditional on the locations the corresponding $w_Q$ are independent sums of fair signs with coefficients in $[0,1]$, equal to one for points in the middle half. Each has variance at least $c_d M/q^d$ and fourth moment at most three times the squared variance. By the second moment bound applied to $w_Q^2$, with probability at least $1/12$ its square reaches half its variance. Therefore $\sum_Q w_Q^2\ge c'_d M$ except with probability $e^{-c''_d q^d}$ by a binomial lower tail. Choose $\gamma$ so that $C_d qL^2<c'_d M$. This proves the result.
+\end{proof}
+
+\paragraph{From pairs to all colours.}
+Fix disjoint pairs of colours, leaving one singleton if needed. Expose only the assignment of labels to pairs or to the singleton. Within each pair the signs remain independent and fair. A successful colouring needs at least $t+1$ labels in each colour, so discard all allocations violating the resulting size bounds on pairs or the singleton.
+For the accounting only, charge $t$ labels per colour, leaving excess $rs$ in total. At most $r/10$ pairs have size greater than $2m+8s$ as each such pair uses more than $2m+8s-2t=10s$ excess labels. Thus at least $r/5$ pairs, also for $r=2,3$, are of sizes $M$ satisfying
+\[
+ 2(t+1)\le M\le 2m+8s,\qquad 0\le M-2t-2\le10s.
+\]
+For large $m$, $m\le M\le3m$. Take $L=10s$ in Lemma~\ref{lem:random}, enlarging $A$ and using $D_1=10D_0$. This avoids any lower-end or parity issue for an individual pair.
+
+For each fixed retained allocation, the positions in different pairs are independent under sampling of $P$. The probability over $P$ that at least $r/10$ of the indicated pairs have exceptional geometry is at most $2^r e^{-c mr/10}\le e^{-c'n}$. Average over allocations. Markov's inequality implies that outside a set of point lists of probability $e^{-c'n/2}$, the conditional mass of such allocations is at most $e^{-c'n/2}$. This step concerns the mass of bad allocations, before exposing any of the pair signs.
+On remaining retained allocations at least $r/10$ pairs have conditional probability at most $e^{-c U}$ each. Success implies every pair succeeds, hence
+\[
+ p(P)\le e^{-c'n/2}+e^{-c r U/10}\le e^{-c_0 r U}.
+\]
+For the last inequality, $rU\le n/A^{2d}$ and $rU\ge2D_0^{-2d}$, so a sufficiently small $c_0$ works for all large $n$. Union over at most $n^2$ choices of $r,t$ gives Theorem~\ref{th:small}.
+
+\section{The existence correction}
+The small-deviation lower probability at $n=\lceil r(t+B t^\alpha)\rceil$, for sufficiently large fixed $B$, gives the upper bound in Corollary~\ref{cor:exist}.
+For the reverse direction take $n=\lfloor r(t+b t^\alpha)\rfloor$, with $b>0$ small and $t$ large. Use $q=\lceil(4m)^{1/d}\rceil$. Distribute the labels as equally as possible among the $q^d$ grid sites of $\{0,1,\dots,q-1\}^d/q$. Each site carries at most $\lceil r/4\rceil\le r/2$ labels.
+
+Suppose a colouring succeeds. Every class has size at least $t+1$, and at least $\ell\ge3r/4$ classes have size at most $t+4s$ since the total excess above $t$ is $rs$. Denote their multiplicities at grid sites by integer vectors $v_i$. For two distinct such classes \eqref{eq:pair} and Lemma~\ref{lem:energy} give
+$\|v_i-v_j\|_2^2\le C_d q s^2$. The estimate also holds when $i=j$.
+But for a uniform choice $i$ among those classes each site has mean $\bar v(x)\le r/(2\ell)\le2/3$. With $j$ an independent copy,
+\[
+ \E\|v_i-v_j\|_2^2
+ =2\sum_x(\E v_i(x)^2-\bar v(x)^2)
+ \ge \tfrac23\sum_x\bar v(x)\ge \tfrac23(t+1).
+\]
+This contradicts $C_d q s^2\le C'_d b^2 t$ for small $b$, because $2\alpha+1/d=1$. Small perturbations preserve the obstruction. This proves Corollary~\ref{cor:exist}.
+
+\section{How precise is the transition?}
+
+\paragraph{Growing Helly number.}
+Let $E$ vary with $r$. Suppose $h=h(E)=o(\log r/\log\log r)$. For fixed $0<\eps<1$ we have
+\[
+ \begin{aligned}
+ J\ge(1+\eps)h\log r&\ \Longrightarrow\ p_E\longrightarrow1,\\
+ J\le(1-\eps)h\log r&\ \Longrightarrow\ p_E\longrightarrow0.
+ \end{aligned}
+\]
+On the low-rate side the constants inside \eqref{eq:simplex} are absolute, so $p_E\le h\exp(-cQ^{-C}r^\eps)=o(1)$.
+On the high-rate side $J/(h^2\log Q)\to\infty$. In particular $h\le J$ eventually. For unions of $l\le h$ halfspaces in dimension at most $h-1$ the packing proof and componentwise approximation give net log size at most $C hl\log(2hl/\delta)$ with absolute $C$. Indeed, before taking unions the packing argument requires only the crude trace count $(2L)^h$ on $L$ labels and a sample size $O(hl/\delta)$ at radius $\delta/l$.
+Repeating the chain at exception level $e^{-3J}$ uses the increment bound
+\[
+ C\sqrt{N\delta\, 2^{-j}\big(3J+j+hl\log(2hl/\delta)+hlj\big)}
+\]
+with absolute $C$ by the same pair count. Its sum is $O(\sqrt{N\delta J})$ for $\delta=Q^{-8}$ or $1$. The symmetrization for the pilot also uses absolute constants here, so the one-colour estimate costs $Q^{Chl}$.
+In each witness the numbers $l_i$ of inequalities used for the represented colours sum to at most $h$. Use the score for unions of at most $l_i$ halfspaces for colour $i$. After multiplying the estimates by negative dependence, the net cost is at most $Q^{Ch^2}$. Rounding costs at most $h$ in the exponent in addition to the fixed clipping error. There are at most $h^h Q^h$ choices of the positive counts and rounded scores per colour set, and at most $h r^h$ colour sets. Hence
+$1-p_E\le\exp(h\log r-J+C'h^2\log Q)=o(1)$.
+No uniform-in-dimension small-deviation estimate is used.
+
+\paragraph{Finite domains at zero tolerance.}
+For fixed finite $E$ and $t=0$ the transition window in $J$ can be reduced to bounded width. More precisely, the quantile in Theorem~\ref{th:helly} satisfies
+\[
+ n_\rho(E,r)=h r\log r+O_{E,\rho}(r).
+\]
+For the upper estimate, enumerate the at most $h$ chosen colours and their covering ranges on $E$. There are at most $C_E r^h$ choices. At each label at least one colour is forbidden, giving $1-p_E\le C_E r^h e^{-J}$. For the reverse bound, at each of the balanced witness sites the probability of missing any given colour is at least $(1-1/r)^{\lceil n/h\rceil}\ge e^{-J/h}/2$. The negative dependence calculation gives $p_E\le h\exp(-r e^{-J/h}/2)$. The two bounds imply the assertion using $J=-n\log(1-1/r)$.
+
+\paragraph{An exact one-dimensional benchmark.}
+For $d=1,t=0$, the worst case has distinct positions. Define $T_j$ to be the time to see a prescribed set of $j$ colours in independent uniform draws from $r$ colours. Use independent sequences for the two variables in
+\[
+ p_*=\PP(T_r+T_{r-1}\le n).
+\]
+Indeed scan the line in order. The first position at which the prefix includes all colours is the largest left endpoint of the colour intervals. From that position to the right all colours must be present. The new point already supplies its own colour. The remaining sequence is independent and must supply the other $r-1$ colours.
+At $n=2r\log r+xr+o(r)$ we get $p_*\to\PP(G_1+G_2\le x)$ with independent standard Gumbel variables, whose distribution functions are $\exp(-e^{-y})$. For either prescribed set, at time $\lfloor r\log r+yr\rfloor$ the $l$th falling factorial moment of the unseen count is $(j)_l (1-l/r)^{\lfloor r\log r+yr\rfloor}\to e^{-ly}$ for every fixed $l$. Inclusion-exclusion with the Bonferroni bounds gives the stated marginal limits.
+
+For two equally occupied sites the limiting success probability is instead
+$1-\PP(G_1>x/2,G_2>x/2)$, strictly larger. At a simplex, at least one vertex must carry every colour. Thus the leading threshold alone does not identify an exact extremizer.
+
+\paragraph{A finite test of the domain condition.}
+Place two labels at each vertex of the unit square and take $r=3$, $t=0$. There are $3^8=6561$ assignments. No integer common point is possible, since the four corners are the only integer points in the square and each carries only two labels. A real common point is possible at the centre. In fact every class must contain a diagonal pair for a common point. To see this, no point on a boundary edge can be common, since each class would need both endpoints to reach the interior of that edge. Any subset of corners reaching the interior contains a diagonal. Conversely all diagonals share the centre. Along either diagonal the set of colours present at both ends has size $0,1,2$. For each prescribed singleton there are $5^2-2\cdot2^2=17$ assignments, and for each prescribed pair there are four. To cover all three colours with the two diagonal sets, the sizes must be $1,2$ in either order or $2,2$ with distinct pairs. This gives $2\cdot3\cdot17\cdot4+6\cdot4^2=504$ assignments, also obtained by the separate exact checks.
+
+\paragraph{Scope.}
+The large-rate estimate has polynomial slack in $2+J$. Removing it would require finer control of the extremal configurations. The simplex example gives the correct leading threshold but need not minimize the probability exactly. The small-deviation bounds have unspecified constants. The companion paper \cite{Window} treats fixed tolerance and gives the transition width on that scale.
+
+
+\clearpage
+\section*{Verification and dependencies}
+\smallskip
+The results here are stated for independent uniform colours. The proof of the leading limit in Section~\ref{sec:helly} can be checked using only the minimal-family construction, the halfspace description of polytopes, polynomial trace growth and the binomial calculation on active labels. The quantitative tails require Sections 2--4. The small-deviation count uses the packing and sampling estimates of Section 2 and the tree lemma of Section 4, but does not use the large-rate theorem.
+
+The companion script \texttt{verification/code/threshold.py} uses the Python standard library. It compares interval and cut tests, planar convex hulls and positive circuits, occupancy counts on a simplex, and the two common-point domains on the unit square. It also checks the binomial change of measure on finite examples. These tests concern finite instances only. The manuscript contains the proofs.
+
+\section*{Provenance}
+This is an unrefereed manuscript. ChatGPT assisted with proof development, drafting and computational checks. The mathematical arguments are given in the text. The finite checks do not verify the general theorems.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{AW} G. Averkov and R. Weismantel, \emph{Transversal numbers over subsets of linear spaces}. \href{https://arxiv.org/abs/1002.0948}{arXiv:1002.0948}.
+\bibitem{B} \emph{Sharp small deviations for halfspace discrepancy and the enumeration of tolerant Radon partitions}. Unpublished research notes, Theorem 3.1.
+\bibitem{DL} J. A. De Loera, R. N. La Haye, D. Rolnick and P. Sober\'on, \emph{Quantitative Tverberg theorems over lattices and other discrete sets}. \href{https://arxiv.org/abs/1603.05525}{arXiv:1603.05525}.
+\bibitem{DH} J. A. De Loera and T. Hogan, \emph{Stochastic Tverberg theorems with applications in multiclass logistic regression, separability, and centerpoints of data}. SIAM J. Math. Data Sci. 2 (2020), 1151--1166. \href{https://arxiv.org/abs/1907.09698}{arXiv:1907.09698}.
+\bibitem{DP} K. Dutta and K. Pisula, \emph{Near-Optimal Centerpoints in Polynomial Time in the Ambient Dimension}. \href{https://arxiv.org/abs/2611.24780}{arXiv:2611.24780} (2026).
+\bibitem{H} D. Haussler, \emph{Sphere packing numbers for subsets of the Boolean $n$-cube with bounded Vapnik--Chervonenkis dimension}. J. Combin. Theory Ser. A 69 (1995), 217--232. \href{https://doi.org/10.1016/0097-3165(95)90052-7}{DOI}.
+\bibitem{LS} A. Lopez and P. Sober\'on, \emph{Discrepancy theory, Tverberg's theorem, and regression depth}. \href{https://arxiv.org/abs/2609.24775}{arXiv:2609.24775} (2026).
+\bibitem{S} P. Sober\'on, \emph{Robust Tverberg and colourful Carath\'eodory results via random choice}. Combin. Probab. Comput. 27 (2018), 427--440. \href{https://arxiv.org/abs/1606.08790}{arXiv:1606.08790}.
+\bibitem{Window} A. Vale, \emph{The sharp transition window for random Tverberg partitions with fixed tolerance}. Companion preprint, 31 December 2026.
+\end{thebibliography}
+\end{document}

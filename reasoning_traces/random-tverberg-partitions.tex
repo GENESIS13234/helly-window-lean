@@ -1,0 +1,61 @@
+% This is a public mathematical exposition of the statements and proofs.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,hmargin=23mm,vmargin=22mm,headheight=14pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,mathpazo,xcolor,ragged2e,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\definecolor{pine}{HTML}{275B59}
+\usepackage[colorlinks,linkcolor=pine,filecolor=pine,pdfauthor={Aster Vale},pdftitle={Random Tverberg partitions. A proof guide for Family 001}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Aster Vale\enspace / \enspace Convex and metric geometry}
+\fancyhead[R]{\small\scshape Family 001}
+\fancyfoot[L]{\footnotesize Research draft\quad\textperiodcentered\quad December 31, 2026}
+\fancyfoot[R]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\head}[1]{\par\smallskip{\large\bfseries #1\par}}
+\newcommand{\start}[2]{\pdfbookmark[0]{#1}{#2}{\LARGE\bfseries #1\par}}
+\begin{document}
+\start{Random Tverberg partitions}{overview}
+{\small\color{pine}\textsc{Proof guide}\hfill \href{../preprints/The-sharp-transition-window-for-random-Tverberg-partitions-with-fixed-tolerance-December-31-2026/paper.pdf}{Window paper}\quad\textperiodcentered\quad\href{../preprints/The-Helly-number-as-a-threshold-for-random-Tverberg-partitions-December-31-2026/paper.pdf}{Companion paper}}
+\head{Two questions about the same colouring}
+An adversary places $n$ labelled points of a set $E$, with repeated positions allowed. Each label independently chooses one of $r$ colours uniformly. The adversary then deletes up to $t$ labels in total. After every allowed deletion, all the colour hulls must meet in $E$. The intersection point can change. An empty colour fails.
+
+A \emph{probability} question asks when every input succeeds with probability at least $\rho$. An \emph{existence} question asks when every input has at least one successful colouring. A colouring of probability $r^{-n}$ can settle the second question while saying very little about the first.
+\head{A count you can check by hand}
+Put two labels at each vertex of the unit square. Use three colours and no deletions. Compare $E=\mathbb R^2$ with $E=\mathbb Z^2$. The positions are identical. In the integer case a common point must be a vertex. Only two labels sit at each vertex, so all three colours cannot occur there.
+
+In the real plane a common point cannot be a vertex. A colour confined to an edge would require both remaining colours to reach that edge. At a common interior point of the edge, each colour would need labels at both ends, which is impossible. Each colour must therefore contain a diagonal, and the centre then works.
+
+On one diagonal, a specified singleton is exactly the set of colours present at both ends in $5^2-2\cdot2^2=17$ arrangements. A specified two-colour set occurs in $2^2=4$ arrangements. Covering all three colours with the two diagonals gives
+\[
+ 2\cdot3\cdot17\cdot4+6\cdot4^2=504.
+\]
+Thus $504$ of $3^8=6561$ colourings work over the reals and none over the integers. The companion checker independently enumerates both cases.
+\head{How the domain enters}
+The Helly number $h$ of $E$ is the smallest bound on how many convex constraints suffice to witness infeasibility on $E$ in any finite system. The papers assume it is finite for their threshold theorems. The real plane has $h=3$ and the integer plane has $h=4$. At zero tolerance the corresponding leading scales are $3r\log r$ and $4r\log r$ as $r$ grows. The small square illustrates the effect of the domain. It does not estimate either limit.
+\newpage
+\start{Where the second term comes from}{second}
+\head{A failure leaves a short certificate}
+Describe the surviving hulls by closed halfspaces. If they miss a common point in $E$, at most $h$ inequalities already witness failure. Their open complements cover $E$. Every point inside a complement with its own inequality's colour must have been deleted. An empty colour has the full domain as its certificate.
+
+For $h$ distinct witness colours split the common deletion budget into $t_i\ge0$ with $\sum_i t_i=t$. For repeated colours, take the union of their complements before counting. Fewer than $h$ such unions force one of them above mass $1/h$ by a fixed amount. This gives a stronger probability bound for that case.
+\head{A geometric statement precedes the probability estimate}
+The covering halfspaces can depend on the random outcome. Theorem 3 of the window paper constructs tests before any colour is sampled. For targets $b_i\ge 1/(2h)$ with sum one, every ordered cover contains a test at its designated coordinate. Only boundedly many tests are needed near the target mass. At each larger scale $2^j\epsilon$ the number is again bounded and the mass exceeds the target by at least $c_h2^j\epsilon$.
+
+Section 3 uses a one-coordinate switch. Among $h$ covers in one family, fix a coordinate $i$. In each row keep only cap $i$ or keep all the other caps. If every choice missed a point, the $h$ designated caps would realize all $2^h$ membership patterns in dimension at most $h-1$. A covering choice therefore exists and isolates one source at $i$. Double counting then gives two covering transversals with the other choices fixed. Section 5 turns this switch into a bound on the number of groups surviving at each scale.
+\head{One budget shared by all colours}
+Put $m=n/r$ and $\epsilon=1/m$. The targets
+\[
+ b_i=\frac1h+\left(t_i-\frac th\right)\frac{\log m}{m}
+ \qquad\text{give}\qquad
+ r m^{t_i}e^{-m b_i}=r m^{t/h}e^{-m/h}.
+\]
+For one fixed test the binomial lower tail, summed over colours, is bounded by a constant times this expression. The larger scales add a summable factor $\exp(-c_h2^j)$. At $m=h\log r+t\log\log r+x$ the expression tends to $h^{t/h}e^{-x/h}$ for fixed $x$.
+\head{The matching obstruction and the width}
+A minimal infeasible family supplies $h$ sites. Put about $nb_i$ labels at each. The cheapest way to destroy the intersection costs the sum, over sites, of the least colour count at each site. Section 7 turns this identity into the reverse probability bound.
+
+Appending $k$ labels preserves an existing failure if all the new labels avoid its witness colours. This has probability at least $(1-h/r)^k$ for $r>h$. The resulting lower bound on the gap between two fixed success quantiles matches the order-$r$ upper bound. The exact limiting profile remains open in this argument.
+\end{document}

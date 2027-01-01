@@ -1,0 +1,53 @@
+name: Check manuscripts and proofs
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check local links and all four finite experiments
+        run: python3 -B -S .github/workflows/check.py
+      - name: Verify the manifest on tagged and manual builds
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+        run: sha256sum --check --quiet SHA256SUMS
+
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: lean
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Fetch the selected mathlib dependencies
+        working-directory: lean
+        run: lake exe cache get $(cat cache-imports.txt)
+      - name: Build proofs and check 72 axiom reports, target alignment and controls
+        working-directory: lean
+        run: |
+          python3 -B -S check.py
+          python3 -B -S audit/controls.py
+      - name: Replay each proof module and the import entry
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+        working-directory: lean
+        run: |
+          python3 -B -S check.py --replay
+          lake env lean audit/ReplayExactUmbrella.lean

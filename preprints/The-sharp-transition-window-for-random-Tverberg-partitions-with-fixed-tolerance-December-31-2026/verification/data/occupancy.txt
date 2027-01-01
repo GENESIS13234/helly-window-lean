@@ -1,0 +1,13 @@
+site 1 r 2 hist [(0, 2), (1, 14), (2, 42), (3, 70)]
+site 1 r 3 hist [(0, 381), (1, 1176), (2, 630)]
+site 2 r 2 hist [(0, 4), (1, 28), (2, 60), (3, 36)]
+site 2 r 3 hist [(0, 945), (1, 1026), (2, 216)]
+site 3 r 2 hist [(0, 8), (1, 40), (2, 56), (3, 24)]
+site 3 r 3 hist [(0, 1701), (1, 486)]
+site 4 r 2 hist [(0, 16), (1, 64), (2, 96), (3, 64), (4, 16)]
+site 4 r 3 hist [(0, 6561)]
+site exact cases 13762 negative-control passed
+multinomial negative association 1638 strict inequalities 1435
+repeated discrete-line direct deletion 3279 append inequalities 84 nontrivial old failure 6
+unequal/omitted shift negative control passed; log-spread 13.815510557964274
+Independent exact checks PASS; not general theorem certification.

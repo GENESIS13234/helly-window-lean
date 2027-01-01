@@ -1,0 +1,146 @@
+lake build Vale
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+✔ [1711/1736] Built Vale.Bounds (3.1s)
+✔ [1715/1736] Built Vale.Helly (3.9s)
+✔ [1716/1736] Built Vale.Count (3.4s)
+✔ [1718/1736] Built Vale.Separation (3.8s)
+✔ [1719/1736] Built Vale.NonShatter (4.1s)
+✔ [1721/1736] Built Vale.Witness (3.6s)
+✔ [1722/1736] Built Vale.Cluster (3.3s)
+✔ [1723/1736] Built Vale.Width (4.1s)
+✔ [1724/1736] Built Vale.Traffic (2.8s)
+✔ [1725/1736] Built Vale.Recombination (4.0s)
+✔ [1726/1736] Built Vale.Metric (4.2s)
+✔ [1727/1736] Built Vale.Core (4.4s)
+✔ [1728/1736] Built Vale.Extraction (4.6s)
+✔ [1729/1736] Built Vale.Tests (4.7s)
+✔ [1730/1736] Built Vale.Prune (5.7s)
+✔ [1731/1736] Built Vale.Heavy (6.0s)
+✔ [1732/1736] Built Vale.Bucket (3.0s)
+✔ [1733/1736] Built Vale.Split (5.1s)
+✔ [1734/1736] Built Vale.Node (4.6s)
+✔ [1735/1736] Built Vale (2.4s)
+Build completed successfully (1736 jobs).
+Exit code 0
+
+lake env lean Audit.lean
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+'Vale.nodeUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.gapHeavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.pruneBucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.hellyBucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.clusterGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.clusterNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.descendantInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.descendantSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.splitRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.clusterOfPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.greedyIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.coreLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.commonSubsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.effectiveCommonSubsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.moreRowsOfLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.moreRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.pigeonSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.extractionMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.extractTransversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.gapSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.heavyMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.smallSubcover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.metricPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.nodeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.normalsIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.noShatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.coverAfterOmissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.restrictExtraction' depends on axioms: [Classical.choice]
+'Vale.eliminateNode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.lemma5a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.lemma5b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.separatedColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.productNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.lightSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.fixedTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.incomingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.dyadicTraffic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.worstSuccessExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.appendFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.widthLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.witnessIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.witnessDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.witnessTolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.witnessSites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vale.hellyWitnessDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0
+
+lake env comparator ComparatorChallenges/Window.json
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Building ComparatorChallenges.Window
+[landrun:warn] 2026/12/31 07:29:49 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/31 07:29:49 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/31 07:29:49 Landlock is not available on this kernel: the sandbox is disabled entirely
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [1716/1716] Built ComparatorChallenges.Window (7.4s)
+warning: ComparatorChallenges/Window.lean:25:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:32:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:37:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:49:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:84:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:91:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:103:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:110:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:124:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:131:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:143:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:151:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:170:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:193:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:217:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:222:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:228:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:235:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:242:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:262:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:269:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:287:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:299:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:317:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:362:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:368:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:374:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:384:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:391:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:419:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:432:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:446:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:455:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:465:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:501:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:519:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:530:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:548:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:557:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:573:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:591:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:600:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:611:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:622:8: declaration uses `sorry`
+warning: ComparatorChallenges/Window.lean:632:8: declaration uses `sorry`
+Build completed successfully (1716 jobs).
+[landrun:warn] 2026/12/31 07:29:59 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/31 07:29:59 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/31 07:29:59 Landlock is not available on this kernel: the sandbox is disabled entirely
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Vale.nodeUpper, Vale.gapHeavy, Vale.pruneBucket, Vale.hellyBucket, Vale.clusterGap, Vale.clusterNet, Vale.descendantInside, Vale.descendantSeparation, Vale.splitRatio, Vale.clusterOfPacking, Vale.greedyIndependent, Vale.coreLoss, Vale.commonSubsets, Vale.effectiveCommonSubsets, Vale.moreRowsOfLt, Vale.moreRows, Vale.pigeonSwitch, Vale.extractionMargin, Vale.extractTransversal, Vale.gapSize, Vale.heavyMenu, Vale.smallSubcover, Vale.metricPair, Vale.nodeStep, Vale.normalsIndependent, Vale.noShatter, Vale.coverAfterOmissions, Vale.restrictExtraction, Vale.eliminateNode, Vale.lemma5a, Vale.lemma5b, Vale.separatedColumn, Vale.productNet, Vale.lightSplit, Vale.fixedTests, Vale.incomingBound, Vale.dyadicTraffic, Vale.worstSuccessExists, Vale.appendFailure, Vale.widthLower, Vale.witnessIntersection, Vale.witnessDepth, Vale.witnessTolerance, Vale.witnessSites, Vale.hellyWitnessDepth, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Window
+Building Vale
+[landrun:warn] 2026/12/31 07:30:11 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/31 07:30:11 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/31 07:30:11 Landlock is not available on this kernel: the sandbox is disabled entirely
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully (1736 jobs).
+[landrun:warn] 2026/12/31 07:30:18 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/31 07:30:18 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/31 07:30:18 Landlock is not available on this kernel: the sandbox is disabled entirely
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Vale.nodeUpper, Vale.gapHeavy, Vale.pruneBucket, Vale.hellyBucket, Vale.clusterGap, Vale.clusterNet, Vale.descendantInside, Vale.descendantSeparation, Vale.splitRatio, Vale.clusterOfPacking, Vale.greedyIndependent, Vale.coreLoss, Vale.commonSubsets, Vale.effectiveCommonSubsets, Vale.moreRowsOfLt, Vale.moreRows, Vale.pigeonSwitch, Vale.extractionMargin, Vale.extractTransversal, Vale.gapSize, Vale.heavyMenu, Vale.smallSubcover, Vale.metricPair, Vale.nodeStep, Vale.normalsIndependent, Vale.noShatter, Vale.coverAfterOmissions, Vale.restrictExtraction, Vale.eliminateNode, Vale.lemma5a, Vale.lemma5b, Vale.separatedColumn, Vale.productNet, Vale.lightSplit, Vale.fixedTests, Vale.incomingBound, Vale.dyadicTraffic, Vale.worstSuccessExists, Vale.appendFailure, Vale.widthLower, Vale.witnessIntersection, Vale.witnessDepth, Vale.witnessTolerance, Vale.witnessSites, Vale.hellyWitnessDepth, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Vale
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit code 0

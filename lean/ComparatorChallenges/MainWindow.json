@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.MainWindow",
+  "solution_module": "Vale.WindowResults",
+  "theorem_names": [
+    "Vale.windowTheorem1",
+    "Vale.windowTheorem2",
+    "Vale.windowTheorem3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

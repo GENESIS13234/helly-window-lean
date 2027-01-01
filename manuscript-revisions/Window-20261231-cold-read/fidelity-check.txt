@@ -1,0 +1,8 @@
+theorem: 3 blocks byte-identical
+lemma: 4 blocks byte-identical
+equation: 7 blocks byte-identical
+align: 1 blocks byte-identical
+lean: 214 files byte-identical
+preprints: 16 files byte-identical
+manuscript-revisions/Window-20261231: 6 files byte-identical
+PDF compiled and visually inspected: 13 pages; no overfull boxes, undefined references, or errors.

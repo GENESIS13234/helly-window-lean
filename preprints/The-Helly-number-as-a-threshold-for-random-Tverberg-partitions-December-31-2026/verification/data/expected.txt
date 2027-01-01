@@ -1,0 +1,12 @@
+1D intervals vs ordered cuts: 23941 colorings, all tolerances
+2D hulls vs positive circuits: r = 2 depth counts {0: 56, 1: 144, 2: 56}
+2D hulls vs positive circuits: r = 3 depth counts {0: 6219, 1: 342}
+Simplex geometry vs minima and occupancy polynomial: r = 2 depth counts {0: 8, 1: 56, 2: 120, 3: 72}
+Simplex geometry vs minima and occupancy polynomial: r = 3 depth counts {0: 3969, 1: 2268, 2: 324}
+Max binomial clipping loss on this grid: 1.432604
+Binomial tails: 3072 finite cases, min tail*exp(B)*(1+sqrt(I)) 0.34854 max Poisson tangent loss 0.99225
+1D zero tolerance vs independent coupon times: 97730 colorings
+Unit square twice, r = 2 real vs integer common point [242, 240] out of 256
+Unit square twice, r = 3 real vs integer common point [504, 0] out of 6561
+Exact active-site identity: 10206 masses
+Finite checks passed. No asymptotic inference from this run.

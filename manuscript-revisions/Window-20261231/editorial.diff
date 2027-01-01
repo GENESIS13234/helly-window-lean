@@ -1,0 +1,343 @@
+--- original-manuscript.tex
++++ revised-manuscript.tex
+@@ -1,11 +1,11 @@
+-% Aster Vale, manuscript edition of December 31, 2026. Run pdfLaTeX twice.
++% Aster Vale. Revised manuscript of December 31, 2026. Run pdfLaTeX twice.
+ \documentclass[11pt]{amsart}
+ \usepackage[letterpaper,centering,textwidth=6.25in,textheight=8.85in,headsep=16pt]{geometry}
+ \usepackage[T1]{fontenc}
+ \usepackage{lmodern,amsmath,amssymb,xcolor}
+ \usepackage[expansion=false]{microtype}
+ \usepackage[bookmarksnumbered,pdfencoding=auto,hidelinks]{hyperref}
+-\hypersetup{pdflang={en-US},pdfdisplaydoctitle=true,pdfauthor={Aster Vale},pdftitle={The sharp transition window for random Tverberg partitions with fixed tolerance},pdfsubject={Family 001. Unrefereed research draft}}
++\hypersetup{pdflang={en-US},pdfdisplaydoctitle=true,pdfauthor={Aster Vale},pdftitle={The sharp transition window for random Tverberg partitions with fixed tolerance},pdfsubject={Unrefereed research manuscript},pdfkeywords={Tverberg partitions; Helly numbers; random colourings; tolerance; threshold phenomena}}
+ \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\fi
+ \setlength{\emergencystretch}{2.25em}
+ \raggedbottom
+@@ -24,22 +24,38 @@
+ 
+ \title[Random Tverberg partitions with fixed tolerance]{The sharp transition window for random Tverberg partitions with fixed tolerance}
+ \author{Aster Vale}
+-\date{December 31, 2026, revision 0.2.0}
++\date{December 31, 2026; revised manuscript}
++\subjclass[2020]{Primary 52A35; Secondary 60C05}
++\keywords{Tverberg partitions, Helly number, random colourings, tolerance, threshold phenomena}
+ \begin{document}
+ \pdfbookmark[1]{Title and abstract}{front}
+ \begin{abstract}
+-Fix a nonempty subset $E$ of real affine space with finite Helly number $h$. Give each of $n$ labelled points in $E$ an independent uniform colour from $r$ colours. Require the colour hulls to have a common point in $E$ after every deletion of at most $t$ labels. For fixed $t$, every fixed worst-case success quantile has sample size
+-\[
+- h r\log r+t r\log\log r+O_{h,t,\rho}(r).
+-\]
+-The gap between any two distinct fixed quantiles has order $r$. We prove a deterministic covering lemma. It provides a bounded number of tests at each scale, even for nonclosed $E$. This removes a logarithmic loss in the zero-tolerance problem and identifies its replacement at positive tolerance. The key recombination step uses a hyperplane region bound and double counting. We also bound the negative logarithm of the worst success probability when success is rare.
++Let $E$ be a nonempty subset of a finite-dimensional real affine space with finite Helly number $h$. We study independent uniform colourings of $n$ labelled points of $E$ with $r$ colours, requiring the convex hulls of the colour classes to meet in $E$ after every deletion of at most $t$ labels. For fixed $t$ and $0<\rho<1$, the least sample size guaranteeing success probability at least $\rho$ for every input is $hr\log r+tr\log\log r+O_{h,t,\rho}(r)$ as $r\to\infty$. The distance between any two distinct fixed quantiles is of order $r$. The leading coefficient is determined by the Helly number, whereas the second-order coefficient is determined by the single deletion budget. The main geometric ingredient is a theorem on ordered halfspace covers: a bounded number of predetermined tests at each dyadic scale detects every cover. This controls the failure probability without the additional logarithmic loss from counting all geometric obstructions. A matching estimate for the negative logarithm of the worst-case success probability is obtained in the regime of rare success.
+ \end{abstract}
+ \maketitle
+ 
+-\section{Statement and conventions}
+-Let $E$ be a nonempty subset of a finite-dimensional real affine space. Let $h=h(E)$ be the smallest positive integer such that whenever the intersection of a finite family of convex sets misses $E$, a subfamily of at most $h$ already has intersection missing $E$. The empty convex set is allowed. Throughout, $h$ is finite. We may work in affine dimension $d\le h-1$ because the opposite faces of a simplex on affinely independent points of $E$ give a minimal infeasible family. For $h=1$, $E$ is a singleton.
++\section{Introduction}\label{sec:intro}
++
++Tverberg's classical theorem \cite{Tverberg} guarantees that every collection of $(d+1)(r-1)+1$ points in $\R^d$ admits a partition into $r$ parts with intersecting convex hulls. Existence of such a partition does not determine the probability of obtaining one by a random colouring. The two questions have different sample-size scales. In the random problem, a colour class may be deficient even when the input admits many successful partitions. We ask how the geometry of the input and a prescribed tolerance determine the transition to high success probability, uniformly over the locations of the points.
+ 
+-Fix integers $n\ge1$, $r\ge2$ and $t\ge0$. For each input $P=(p_1,\ldots,p_n)\in E^n$, give the labels independent colours, each uniform on $[r]=\{1,\ldots,r\}$. Positions may repeat. A colouring succeeds if after \emph{every} deletion of at most $t$ labels the ordinary convex hulls of the surviving colours have a common point in $E$. The point may depend on the deletion. An empty colour means failure. Write $p_E(n,r,t)$ for the minimum success probability over labelled configurations in $E$. This minimum exists because every success probability is an integer multiple of $r^{-n}$ in $[0,1]$, even for an infinite set of configurations. It is nondecreasing in $n$ by coupling with a prefix. Write $n_\rho$ for the least $n$ with $p_E\ge\rho$. All logarithms are natural, and $t$ is fixed independently of $r$.
++\subsection*{The model and main results}
++Let $E$ be a nonempty subset of a finite-dimensional real affine space. The restricted Helly number $h=h(E)$ is the least positive integer with the following property: for every finite family of convex sets whose intersection is disjoint from $E$, some subfamily of at most $h$ members also has intersection disjoint from $E$. Empty convex sets are permitted, and we assume $h<\infty$. We work in the affine hull of $E$, of dimension $d\le h-1$. Indeed, the opposite faces of a simplex on $d+1$ affinely independent points of $E$ form a minimal infeasible family. In particular, $h=1$ implies that $E$ is a singleton.
++
++Fix integers $n\ge1$, $r\ge2$ and $t\ge0$. An input is a labelled configuration $P=(p_1,\ldots,p_n)\in E^n$; distinct labels may have the same position. Assign labels independent colours, each uniform on $[r]=\{1,\ldots,r\}$. For a colouring $\chi:[n]\to[r]$ and a deletion set $D\subseteq[n]$, put
++\[
++ C_a(\chi,D)=\operatorname{conv}\{p_j:j\notin D,\ \chi(j)=a\},
++ \qquad a\in[r].
++\]
++The convex hull is the ordinary ambient convex hull, with $\operatorname{conv}\varnothing=\varnothing$. A colouring succeeds precisely when
++\[
++ E\cap\bigcap_{a=1}^{r} C_a(\chi,D)\ne\varnothing
++ \qquad\text{for all }D\subseteq[n]\text{ with }|D|\le t.
++\]
++Thus the intersection point may depend on $D$, and the deletion budget is shared by all colours. In particular, an empty surviving colour class causes failure. Let
++\[
++ p_E(n,r,t)=\min_{P\in E^n}\PP(\chi\text{ succeeds on }P).
++\]
++The minimum is attained since all possible probabilities lie in the finite set $\{0,r^{-n},\ldots,1\}$, even when $E$ is infinite. The function is nondecreasing in $n$ by coupling a colouring with its prefix. For $0<\rho<1$, write $n_\rho$ for the least positive $n$ such that $p_E(n,r,t)\ge\rho$; existence follows from the probability estimates below. All logarithms are natural, and $t$ is fixed independently of $r$.
+ 
+ \begin{theorem}\label{th:window}
+ For fixed $0<\rho<1$, as $r\to\infty$,
+@@ -63,24 +79,35 @@
+ \end{equation}
+ Consequently $-\log p_E=\Theta_{h,t}(R)$ for $R\ge1$ and $m$ sufficiently large. The bounds do not specify the exact limiting profile or the sharp rare-failure tail for $R\to0$.
+ \end{theorem}
++The estimates in Theorem~\ref{th:tail} are uniform over $E$ with the given Helly number $h$. In particular, \eqref{eq:suc} asserts strict positivity of $p_E$ throughout its stated domain.
++
++\subsection*{The two scales}
++A minimal infeasible convex family yields $h$ witness sites, as shown in Section~\ref{sec:lower}. At each site, success is governed by a multiple coupon collector problem: a site required to retain every colour after up to $t_i$ deletions has a transition near $r\log r+t_i r\log\log r$ labels. The minimum deletion cost for making all sites deficient is the sum of their least colour occupancies. This suggests that the single budget $\sum_i t_i=t$ contributes the second term $tr\log\log r$, rather than $htr\log\log r$. The main obstacle is the upper bound: a general configuration need not be supported on these witness sites, and counting every possible geometric obstruction introduces an additional logarithmic term. The deterministic test theorem in Section~\ref{sec:tests} resolves this issue by retaining a bounded number of tests at each scale.
+ 
+-\paragraph{Why this scale?}
+-A minimal infeasible family gives $h$ sites. Demanding that site $i$ still see every colour after $t_i$ deletions costs about $r\log r+t_i r\log\log r$ labels. To destroy all sites an adversary must split a \emph{single} budget, $\sum t_i=t$. The difficulty is proving that more complicated configurations cannot require an extra logarithmic factor. Our argument selects a small number of fixed subsets of labels that suffice to detect every geometric obstruction.
++\subsection*{Relation to existing bounds}
++The case $h=1$ is precisely the classical multiple coupon collector problem, for which Erd\H{o}s and R\'enyi \cite[eq.~(2)]{ER} obtained a limiting distribution. For prescribed Euclidean inputs, Sober\'on \cite[Theorem 6.4]{S} gives a high-probability guarantee for random tolerant partitions. Oliveros, Rold\'an, Sober\'on and Torres \cite[Theorem 1.4]{ORST} obtain a related random partition estimate in their study of Tverberg partition graphs. The estimates of Dutta and Pisula \cite[Lemma 3]{DP} again apply to random Euclidean colourings, with a sufficient sample size of order $dr^2\log r$ at zero tolerance. De Loera and Hogan \cite[Corollary 2.8]{DH} consider random allocation of points sampled from distributions balanced about a point. Our estimates are uniform over deterministic configurations, with no assumption of a sampling distribution on locations.
+ 
+-\paragraph{Related work and the size of the improvement.}
+-For a singleton the threshold is the classical multiple coupon collector problem. Erd\H{o}s and R\'enyi \cite[eq.~(2)]{ER} obtain even the limiting law. Sober\'on \cite[Theorem 6.4]{S} studies random tolerant partitions on prescribed inputs, with a different dependence on the number of colours. De Loera and Hogan \cite[Corollary 2.8]{DH} treat random allocation for randomly sampled locations. Here the bound must hold uniformly over deterministic locations. For the existence question on discrete domains see \cite{DL}.
++The existence threshold for tolerant partitions is a separate problem. Results of De Loera, La Haye, Rolnick and Sober\'on \cite{DL} address Tverberg-type existence questions on discrete domains. The discrepancy bounds of Lopez and Sober\'on \cite{LS} and their counting results at the classical Tverberg number \cite{LSCount} concern other asymptotic quantities. In contrast, we seek the location and width of the probabilistic transition as $r\to\infty$ at fixed $t$.
+ 
+-To isolate the second-order issue, consider $r\ge h\ge2$. The centrepoint principle in \cite[Lemma 5.1]{Cho} and the shattering argument of \cite[Proposition 3.2 and Lemma 3.4]{KPT} yield a useful comparison. The following adaptation includes fixed tolerance. Set $q=1+h(h-1)(d+1)$ and $Q_0=(t+1)q$. On any $q$ labels there is a point of $E$ belonging to the hull of every subset of size greater than $q-q/h$. Indeed any $h$ such subsets share a label, so apply the Helly property. Extract $h$ disjoint supports of this point by Carath\'eodory's theorem. Before each extraction fewer than $q/h$ labels have been removed. Colour the supports separately. Repeating on $t+1$ disjoint blocks gives a tolerant $h$-colouring on any $Q_0$ labels, since one whole block escapes the deletions.
++For a quantitative comparison, suppose $r\ge h\ge2$. Combining the centrepoint principle of \cite[Lemma 5.1]{Cho} with the shattering argument of \cite[Proposition 3.2 and Lemma 3.4]{KPT} gives an upper bound of the correct leading order. We record the adaptation to fixed tolerance to identify where its second-order loss occurs. Set $q=1+h(h-1)(d+1)$ and $Q_0=(t+1)q$. On any $q$ labels there is a point of $E$ belonging to the hull of every subset of size greater than $q-q/h$. Indeed any $h$ such subsets share a label, so apply the Helly property. Extract $h$ disjoint supports of this point by Carath\'eodory's theorem. Before each extraction fewer than $q/h$ labels have been removed. Colour the supports separately. Repeating on $t+1$ disjoint blocks gives a tolerant $h$-colouring on any $Q_0$ labels, since one whole block escapes the deletions.
+ 
+ Fix $h$ colours and condition on the labels receiving one of them. On these $k$ labels the unsuccessful $h$-colourings cannot shatter a $Q_0$-subset. The colouring just constructed on that subset would force success for every extension. By the multicolour Sauer bound \cite[Theorem 3.3]{KPT}, their fraction is at most $\PP(\mathrm{Bin}(k,1/h)<Q_0)$. Binomial thinning and a union bound give
+ \[
+  1-p_E(n,r,t)\le \binom rh\PP(\mathrm{Bin}(n,1/r)<Q_0).
+ \]
+-Indeed any failure after one fixed deletion is witnessed by at most $h$ surviving hulls, and the corresponding colours can be padded to $h$. Restrict the deletion to those colours. This comparison gives an upper threshold of $hr\log r+(Q_0-1)r\log\log r+O_{h,t,\rho}(r)$. The larger coefficient here is a loss of this argument. Theorem~\ref{th:tests} below removes the loss, yielding $t$ in place of $Q_0-1$. The companion \cite{old} considers a wider range of budgets. We make no assertion of priority.
++Indeed, after a witnessing deletion, at most $h$ surviving hulls already have intersection disjoint from $E$; pad their colours to $h$ and restrict the deletion to those colours. Expanding the binomial tail for fixed $Q_0$ gives an upper threshold of
++\[
++ hr\log r+(Q_0-1)r\log\log r+O_{h,t,\rho}(r).
++\]
++The leading coefficient is therefore already accessible through this comparison. The additional $r\log\log r$ correction, introduced by the binomial prefactor, is not eliminated by that argument. The test theorem proved here replaces the coefficient $Q_0-1$ by the sharp value $t$. The companion manuscript \cite{old} treats a wider range of deletion budgets.
+ 
+-\section{A deterministic test for covers}
+-A cap is an open affine halfspace restricted to $E$. We allow the empty and full caps. On a labelled input $P$ of size $n$, write $\mu$ for the uniform probability on its labels. For a cap $H$, its trace consists of all labels positioned in $H$. We also write $H$ for the trace when measuring or comparing subsets of labels. Coverage of $E$ always refers to the actual caps.
++\subsection*{Structure of the proof}
++Sections~\ref{sec:tests}--\ref{sec:pruning} develop the deterministic test theorem. The essential steps are a one-coordinate recombination lemma, construction of nested common subsets and pruning of the resulting forest. Section~\ref{sec:upper} transfers its scale bounds to the failure probability. Section~\ref{sec:lower} constructs the lower-bound configuration and derives the quantile width. Section~\ref{sec:rare} treats the regime in which success itself is rare.
+ 
++\section{A deterministic test theorem for covers}\label{sec:tests}
++A cap is an open affine halfspace restricted to $E$. We allow the empty and full caps. On a labelled input $P$ of size $n$, write $\mu$ for the uniform probability on its labels. For a cap $H$, its trace consists of all labels positioned in $H$. We also write $H$ for the trace when measuring or comparing subsets of labels. Coverage of $E$ always refers to the actual caps, not merely to coverage of the input positions. Whenever we take set operations with $P$ in this section and the next three sections, $P$ denotes the label set. The test list may depend on $P$, the weights and the resolution, but must be fixed before a particular cover is specified.
++
++The constants $C_h$ and $c_h>0$ in the following theorem depend only on $h$.
+ \begin{theorem}[Tests at dyadic scales]\label{th:tests}
+ Let $\sum_{i=1}^h b_i=1$ and $b_i\ge1/(2h)$. Given $0<\epsilon<1$, there is a list of tests $(i,T)$, where $T$ is a fixed set of labels, such that for every ordered cover $(H_1,\dots,H_h)$ of $E$ by caps some listed $(i,T)$ has $T\subseteq H_i$.
+ The list consists of at most $C_h$ final tests of mass $\mu(T)\ge b_i-\epsilon$ and, for each $j\ge0$ with $2^j\epsilon\le 1$, at most $C_h$ tests of mass
+@@ -90,7 +117,7 @@
+ Constants here and below may be very large. The tests need not be halfspaces.
+ \end{theorem}
+ 
+-We prove the theorem in Sections 2--5. The first ingredient is a standard one-sided approximation property, included for clarity.
++We first group covers using a one-sided approximation in label space. This alone does not give the required constant number of tests at an arbitrarily fine scale; its role is to supply the initial families and the local tests in the recursive construction.
+ 
+ \begin{lemma}[Inner approximation]\label{lem:inner}
+ For any nonempty label set $V$ and fixed $0<\eta<1$ there are at most $C(d,\eta)$ subsets of $V$ such that every cap trace on $V$ contains one of them and loses at most $\eta |V|$ labels in doing so. The assertion also holds for a union of at most $h$ caps with a constant depending on $h$ as well.
+@@ -102,18 +129,18 @@
+ \end{proof}
+ 
+ \paragraph{Reduction to ordered covers with a transversal property.}
+-First retain only one actual ordered cover for each ordered list of cap traces on $P$. This leaves a finite family, and tests for a representative work for every cover with its traces.
+-Put $b_{\min}=\min_i b_i$. Choose $\gamma>0$ depending only on $h$, with $(h+2)^2\gamma<1/(4h)$.
+-Covers having some $\mu(H_i)>b_i+\gamma$ are detected by Lemma~\ref{lem:inner} on all labels with error $\gamma/2$. These tests count at the largest scale. In the remaining covers
++Retain one actual ordered cover for each realizable ordered list of cap traces on $P$. The resulting family is finite. Every test for a representative also detects any cover with the same traces, while the representatives themselves still cover $E$.
++Put $b_{\min}=\min_i b_i$ and choose $\gamma>0$, depending only on $h$, with $(h+2)^2\gamma<1/(4h)$.
++Apply Lemma~\ref{lem:inner} on the full label set with relative error $\gamma/2$. A cover with some $\mu(H_i)>b_i+\gamma$ contains a test in this coordinate of mass at least $b_i+\gamma/2$. These tests can be assigned to the largest scale, after decreasing the constant $c_h$ in Theorem~\ref{th:tests}. In the remaining covers
+ \[
+  b_i-(h-1)\gamma\le\mu(H_i)\le b_i+\gamma.
+ \]
+ Group them into boundedly many families by one common inner approximation of error $\gamma$ for each coordinate. We treat one family at a time. Its caps are tagged by coordinate and occurrence.
+ 
+-In each family, \emph{any finite subcollection of caps covering $E$ contains a cover with exactly one cap of each coordinate}. Indeed the complements are convex constraints in the ambient space, so one can first retain at most $h$ caps by the definition of $h(E)$. All caps at coordinate $i$ have a common subset of mass at least $b_i-h\gamma$. Each additional copy of a coordinate can thus contribute at most $(h+1)\gamma$ beyond the first. If one coordinate is missing, the total mass of the union is at most $1-b_{\min}+h\gamma+h(h+1)\gamma<1$. This proves the property. It persists in all subfamilies.
++In each family, \emph{any finite subcollection of caps covering $E$ contains a cover with exactly one cap of each coordinate}. Indeed, take the closed ambient halfspaces complementary to the open ambient representatives of the retained caps. Their intersection misses $E$, so the Helly property gives at most $h$ caps still covering $E$. This argument does not require $E$ itself to be convex. All caps at coordinate $i$ have a common subset of mass at least $b_i-h\gamma$. Each additional copy of a coordinate can thus contribute at most $(h+1)\gamma$ beyond the first. If one coordinate is missing, the total mass of the union is at most $1-b_{\min}+h\gamma+h(h+1)\gamma<1$. This proves the property. It persists in all subfamilies.
+ 
+-\section{Recombining different covers}
+-In one family from Section 2, write the covers as rows $H^a=(H^a_j)_{j=1}^h$. A transversal selects a source row for each coordinate. A source may repeat, and identical rows retain different tags. We need only a change in one prescribed coordinate.
++\section{Recombination and metric control}\label{sec:recombine}
++Fix one initial family from Section~\ref{sec:tests}, and write its covers as rows $H^a=(H^a_j)_{j=1}^h$. A transversal selects a source row for each coordinate, allowing repeated sources. Identical rows retain distinct occurrence tags. The key property is that a covering transversal can be varied in one prescribed coordinate while keeping all other choices fixed.
+ 
+ \begin{lemma}[One-coordinate recombination]\label{lem:box}
+ Fix $i\in[h]$. Set $L=2$ for $h=1$, and for $h\ge2$ put
+@@ -126,7 +153,7 @@
+ \textup{(b)} In any $L$ rows there are two covering transversals with identical source choices outside $i$ and distinct sources at $i$. Each source at $i$ is absent from the common choices.
+ \end{lemma}
+ \begin{proof}
+-The case $h=1$ is immediate. For (a), in each row retain either the $i$-cap alone or all the other caps. Suppose none of the $2^h$ selections covers $E$. For each selection choose a missed point in $E$. It is outside the $i$-cap in rows keeping that cap alone and inside it in all other rows, since each original row covers $E$. Thus the $h$ designated caps realize every binary membership pattern. On these finitely many witnessing points, slightly shift the defining affine functions downwards to make all signs strict. A constant cap can be represented with constant strict sign. At most $h$ hyperplanes in dimension $d\le h-1$ have at most $\sum_{j=0}^d\binom hj<2^h$ open regions, a contradiction. Some selection covers. The transversal property from Section 2 extracts a covering transversal from it. Its $i$-source supplied no other coordinate.
++The case $h=1$ is immediate. For (a), in each row retain either the $i$-cap alone or all the other caps. Suppose none of the $2^h$ selections covers $E$. For each selection choose a missed point in $E$. It is outside the $i$-cap in rows keeping that cap alone and inside it in all other rows, since each original row covers $E$. Thus the $h$ designated caps realize every binary membership pattern. On these finitely many witnessing points, slightly shift the defining affine functions downwards to make all signs strict. A constant cap can be represented with constant strict sign. At most $h$ hyperplanes in dimension $d\le h-1$ have at most $\sum_{j=0}^d\binom hj<2^h$ open regions, a contradiction. Some selection covers. The transversal property from Section~\ref{sec:tests} extracts a covering transversal from it. Its $i$-source supplied no other coordinate.
+ 
+ For (b), choose one such witness for every $h$-subset $S$ of the $L$ row tags. Delete its $i$-source $a$ from $S$ and record $T=S\setminus\{a\}$ and the source map $g:[h]\setminus\{i\}\to T$ on the other coordinates. There are at most
+ \[
+@@ -134,7 +161,7 @@
+ \]
+ records, since $(L-h+1)/h>(h-1)^{h-1}$. Two different sets $S$ have the same $(T,g)$. Their deleted tags must differ because $S=T\cup\{a\}$. These witnesses give the required pair.
+ \end{proof}
+-The proof used just the transversal property and the absence of all $2^h$ patterns at the prescribed coordinate. Appendix~\ref{app:ramsey} records a stronger product statement separately.
++Only the transversal property and the failure of the designated caps to realize all $2^h$ membership patterns are used. Appendix~\ref{app:ramsey} gives a stronger product statement; it is not needed for the main results.
+ 
+ \paragraph{A metric consequence.}
+ Suppose each cover $H$ is assigned sets $F_i(H)$ of labels with $\mu(F_i(H))\le b_i+v$, and whenever a transversal of the caps covers $E$, the corresponding sets of labels miss mass at most $u$. Then at a fixed coordinate $i$ no $L$ assigned sets can be pairwise farther than $2hv+4u$ in the distance $\mu(A\triangle B)$. Use Lemma~\ref{lem:box}(b) at that coordinate. Keep the other $h-1$ choices fixed and vary $i$. Their fixed union leaves mass at least $b_i-(h-1)v$. Each of the two $i$-sets misses at most $u$ of that remainder. Their intersection therefore has mass at least $b_i-(h-1)v-2u$. This gives the bound
+@@ -143,8 +170,8 @@
+ \end{equation}
+ for this selected pair. Put $a_0=2hv+4u$. A maximal subfamily at pairwise distances greater than $a_0$ gives a coordinate net of radius $a_0$ with fewer than $L$ centres. Assign each tuple to a nearest centre in each coordinate, breaking ties consistently. This gives at most $L^h$ product cells of diameter at most $2a_0$ in maximum coordinate distance. One actual tuple per occupied cell therefore gives a net of radius at most $2a_0$.
+ 
+-\section{Nested subsets and permanent separation}
+-Construct a separate tree within each initial family of Section 2. A node consists of a subfamily, a scale $w\le1$ and disjoint subsets $B_i$ of labels, called cores, satisfying
++\section{Nested cores and separation of descendants}\label{sec:forest}
++We now construct a tree within each initial family from Section~\ref{sec:tests}. The metric consequence of Lemma~\ref{lem:box} controls the diameter of a group, but repeated approximation at successive scales would accumulate errors. We avoid this by maintaining common subsets that grow along every branch. A node consists of a subfamily, a scale $w\le1$ and disjoint subsets $B_i$ of labels, called cores, satisfying
+ \begin{equation}\label{eq:node}
+  B_i\subset H_i\ \text{for every tuple in the node},\qquad
+  \mu(B_i)\ge b_i-w .
+@@ -172,7 +199,7 @@
+ \end{equation}
+ Moreover, for any two incomparable nodes of scales $w_1,w_2$ in this tree their core vectors have maximum coordinate distance greater than $K\max(w_1,w_2)$.
+ 
+-For clarity, fix the constants in the following order before any split. Take $D=3C_0$, $N=L^h$, $G=4h$, then
++Fix all constants before constructing the tree. Take $D=3C_0$, $N=L^h$, $G=4h$, then
+ \[
+  K>4(2h(h-1)+4G+1),\qquad A>4+(K+2)D,\qquad Q>8hD A^{N^2}.
+ \]
+@@ -182,8 +209,8 @@
+ 
+ Use Lemma~\ref{lem:core} in each group with child scale $w'=Ds$, $D=3C_0$. These become the child nodes. For each of their descendants and each representative tuple at that descendant, its core at any coordinate lies between the child core and the original parent's effective set of that tuple. Indeed cores only grow and remain disjoint from the other parent cores. Its distance from that effective set is therefore at most $\delta+w'$. Across two different child subtrees, core vectors have distance greater than $(A-2)s-2(\delta+w')$. By the choice of $A$ this exceeds $KDs$ since $\delta\le s$. This proves the separation assertion at a first common split and gives \eqref{eq:ratio} with $c_*=4hD/Q$. The construction stops when $w\le\epsilon$.
+ 
+-\section{Bounding the number of tests}
+-The tree just constructed can be very large. We show that only boundedly many nodes in each scale interval are needed. This step must control entire subtrees, since counting each branch separately would lose the claimed scale.
++\section{Pruning and the number of tests}\label{sec:pruning}
++A bound on the number of children at each split does not suffice: the population of nodes may grow with the depth. The permanent separation of incomparable nodes permits us to remove whole subtrees at a bounded cost. The following lemma provides the uniform estimate needed to process all nodes at one scale.
+ 
+ \begin{lemma}[Eliminating nodes]\label{lem:prune}
+ Fix $K$ sufficiently large in terms of $h$ before constructing the tree. Among any collection of more than $L^h$ incomparable nodes with $W/2<w\le W$, at least one entire node can be detected by at most $C_h$ tests of masses at least $b_i+W$ at their respective coordinates.
+@@ -205,13 +232,13 @@
+ \end{proof}
+ 
+ \begin{proof}[Completion of Theorem~\ref{th:tests}]
+-Process the dyadic buckets $(W/2,W]$ for $W=1,1/2,1/4,\dots$ in decreasing order, stopping at the last $W\ge\epsilon$. Whenever a node with $w\le\epsilon$ is created, use its first core as a final test immediately. Do not put it in a bucket or split it. In each bucket with $w>\epsilon$ first eliminate whole nodes by Lemma~\ref{lem:prune} until at most $L^h$ remain. These nodes are incomparable by \eqref{eq:ratio}. Split just those remaining nodes.
++Process the dyadic buckets $(W/2,W]$ for $W=1,1/2,1/4,\dots$ in decreasing order, stopping at the last $W\ge\epsilon$. When a node with $w\le\epsilon$ is created, use its first core as a final test, whose mass is at least $b_1-\epsilon$. Do not put it in a bucket or split it. In each bucket with $w>\epsilon$ first eliminate whole nodes by Lemma~\ref{lem:prune} until at most $L^h$ remain. These nodes are incomparable by \eqref{eq:ratio}. Split just those remaining nodes.
+ 
+ The number entering any bucket is bounded: each comes from the root or from a surviving parent in one of at most $2+\lceil\log_2(1/c_*)\rceil$ earlier buckets. Each such bucket has boundedly many surviving parents and each produces at most $N$ children. Likewise all terminal nodes come from boundedly many buckets next to $\epsilon$, or from the root. Thus the number of elimination, split and terminal tests has the asserted per-scale bounds. A split test has surplus at least $W/(4Q)$, and an elimination test has surplus at least $W$. Reindexing the buckets from the last upwards gives the stated scales $2^j\epsilon$, within a factor two. The initial bounded family reduction costs only another constant factor. Every tuple is detected when removed or at termination.
+ \end{proof}
+ 
+-\section{Applying the tests to random colours}
+-A failure after a particular deletion gives either an empty surviving colour or a finite system of convex hull inequalities with no common point in $E$. Describe each surviving hull by all needed closed halfspaces, including both directions of affine equations for a lower-dimensional hull. By the Helly number, at most $h$ inequalities are already infeasible on $E$. Their open complements cover $E$. Each chosen cap is tagged by its inequality's colour, and every label in that cap of its own colour must have been deleted. An emptied colour gives the single full cap. This implication suffices.
++\section{The upper bound for the failure probability}\label{sec:upper}
++The deterministic test theorem is now applied to the random colouring. Let a failed colouring and a particular witnessing deletion be given. There is either an empty surviving colour class or a finite system of convex hull inequalities with no common point in $E$. Describe each surviving hull by all needed closed halfspaces, including both directions of affine equations for a lower-dimensional hull. By the Helly number, at most $h$ inequalities are already infeasible on $E$. Their open complements cover $E$. Each chosen cap is tagged by its inequality's colour, and every label in that cap of its own colour must have been deleted. An emptied colour gives the single full cap. We require only this implication from failure to a cap certificate, not a converse.
+ 
+ \paragraph{Short covers and repeated colours.}
+ If there are $k<h$ distinct colours, combine the caps of each colour by union. One union has mass at least $1/k\ge 1/(h-1)$ and at most $t$ hits of its own colour. By Lemma~\ref{lem:inner}, a fixed bounded list detects these cases by subsets of mass at least $1/h+c_h$. This case is absent for $h=1$.
+@@ -221,7 +248,7 @@
+ \begin{equation}\label{eq:budget}
+  b_i=\frac1h+\left(t_i-\frac th\right)\frac{\log m}{m},\qquad \epsilon=1/m .
+ \end{equation}
+-For sufficiently large $m$ these numbers meet the hypotheses of Theorem~\ref{th:tests}.
++The weights sum to one, and for sufficiently large $m$ (depending only on $h,t$) each is at least $1/(2h)$. Thus Theorem~\ref{th:tests} applies. The logarithmic adjustment to the weights is the step that balances the different allocations of the same deletion budget.
+ 
+ For $X\sim\mathrm{Bin}(N,1/r)$ and fixed $k$,
+ \begin{equation}\label{eq:bin}
+@@ -234,8 +261,8 @@
+ of having at most $t_i$ hits in any one of the $r$ colours. We need no independence between tests. Sum over the final tests with $u=-1$, over the dyadic scales with $u=c_h 2^j$, and over the bounded number of budget lists. Short-cover tests cost at most $C_{h,t}r m^t\exp[-m/h-c_h m]$. This proves \eqref{eq:upper}.
+ 
+ 
+-\section{The other side and the width}
+-\paragraph{A worst-case construction.}
++\section{The lower bound and the quantile window}\label{sec:lower}
++\paragraph{A configuration attaining the threshold scale.}
+ Take a minimal family $C_1,\ldots,C_h$ of convex sets whose intersection misses $E$, and choose $z_i\in E\cap\bigcap_{j\ne i} C_j$. Such a family exists by minimality of the Helly number. The $z_i$ are distinct for $h>1$. On labels placed at these sites the minimum number of deletions destroying the intersection is exactly
+ \[
+  \sum_{i=1}^h\min_{1\le c\le r} X_{ic},
+@@ -249,7 +276,7 @@
+ \]
+ Indeed $N_i/r$ is between constant multiples of $m$, the falling factorial of fixed order $t_i$ is at least a constant times $N_i^{t_i}$, and $(1-1/r)^{N_i}\ge\exp(-N_i/r-C N_i/r^2)$.
+ 
+-Within a site the probability that every count exceeds $t_i$ is at most the product of those marginal probabilities. To check this, condition on one count. The probability that a specified set of other counts all exceed their thresholds decreases with that count by coupling the remaining draws. Its covariance with the increasing indicator for the first count is nonpositive. Repeat for subsets of colours. Hence a low count occurs at that site with probability at least $1-\exp(-c_{h,t}R)$. Sites are independent. If every site has a low count, at most $t$ deletions suffice. This proves \eqref{eq:lower}.
++Within a site the counts are not independent. Instead, the probability that all counts exceed $t_i$ is at most the product of their marginal probabilities. To check this, condition on one count. The probability that a specified set of other counts all exceed their thresholds decreases with that count by coupling the remaining draws. Its covariance with the increasing indicator for the first count is nonpositive. Repeat for subsets of colours. Hence a low count occurs at that site with probability at least $1-\exp(-c_{h,t}R)$. Sites are independent. If every site has a low count, at most $t$ deletions suffice. This proves \eqref{eq:lower}.
+ 
+ \begin{proof}[Proof of Theorem~\ref{th:window}]
+ At $m=h\log r+t\log\log r+x+O(1/r)$ for fixed real $x$, both $m\ge m_0(h,t)$ and $m\le r$ hold for large $r$, and we have $R\to h^{t/h}e^{-x/h}$. Taking $x$ sufficiently positive or negative in \eqref{eq:upper} and \eqref{eq:lower} gives \eqref{eq:window}, including the upper bound on the width.
+@@ -258,7 +285,7 @@
+ \[
+  1-p_E(n+k,r,t)\ge (1-p_E(n,r,t))(1-h/r)^k .
+ \]
+-Apply this at $n=n_{\rho_1}-1$ with $n+k=n_{\rho_2}$. It gives
++The estimate \eqref{eq:window} ensures $n_{\rho_1}>1$ for all sufficiently large $r$. Apply the inequality at $n=n_{\rho_1}-1$ with $n+k=n_{\rho_2}$. It gives
+ \[
+  n_{\rho_2}-n_{\rho_1}>
+  \frac{\log((1-\rho_1)/(1-\rho_2))}{-\log(1-h/r)}-1.
+@@ -266,8 +293,8 @@
+ This is of order $r$ from below.
+ \end{proof}
+ 
+-\section{When the success probability itself is small}
+-It remains to prove \eqref{eq:suc}. We work with the deterministic lists constructed above. In total there are at most $C_{h,t}(1+\log m)$ subsets, including the tests for repeated colours. If each subset in each list has more than its prescribed budget in \emph{every} colour, success follows. This stronger sufficient event can be enforced block by block without prespecifying an intersection point.
++\section{The logarithmic success bound}\label{sec:rare}
++The additive upper bound on failure does not control $-\log p_E$ when $R$ is large. To prove \eqref{eq:suc} in this regime, we use the same deterministic lists but organise the random allocation into blocks of colours. In total there are at most $C_{h,t}(1+\log m)$ subsets, including the tests for repeated colours. If each subset in each list has more than its prescribed budget in \emph{every} colour, success follows. This stronger sufficient event can be enforced block by block without prespecifying an intersection point.
+ 
+ Choose a sufficiently small constant $\kappa=\kappa(h,t)>0$ and set
+ \[
+@@ -277,31 +304,34 @@
+ 
+ Otherwise split the $r$ colours recursively into halves rounded either way, stopping at blocks containing $l\in[b,2b)$ colours. Allocate labels independently to children with probabilities proportional to the numbers of colours, then uniformly within terminal blocks. Before imposing any events this gives exactly the original law. Condition on the entire allocation to the parent. Let $N$ be its full number of labels. At each split require every test count, including the full label set for bookkeeping, to differ from its conditional mean in each child by at most $C_{h,t}\sqrt{N\log(2+m)}$. For $N=0$ the condition is automatic. Otherwise every test count is a sum of at most $N$ independent indicators. Hoeffding's inequality and a union bound over tests and children give conditional probability at least $1/2$ for a sufficiently large fixed constant.
+ 
+-For each test $T$, a good node of $l$ colours has count within $C'_{h,t}\sqrt{ml\log(2+m)}$ of $l|T|/r$. Indeed a local error made at a parent of $j$ colours on entering its child of $q$ colours is multiplied by $l/q$ at this node, with $q\ge j/3$. Assuming the parent size is at most $2mj$, the resulting errors sum to at most
++Call a node good if all splits on the path from the root to that node satisfy the stated deviation conditions. For each test $T$, a good node of $l$ colours has count within $C'_{h,t}\sqrt{ml\log(2+m)}$ of $l|T|/r$. Indeed a local error made at a parent of $j$ colours on entering its child of $q$ colours is multiplied by $l/q$ at this node, with $q\ge j/3$. Assuming the parent size is at most $2mj$, the resulting errors sum to at most
+ \[
+  C''_{h,t}\,l\sqrt{m\log(2+m)}\sum_{j\text{ ancestor}}j^{-1/2}
+  \ \le\ C'_{h,t}\sqrt{ml\log(2+m)},
+ \]
+-since ancestor sizes grow by a factor at least $3/2$. The full-set estimate closes the induction. The root has exactly $mr$ labels. Choose $m_0$ large enough that $C'_{h,t}\sqrt{\log(2+m)/(mb)}\le1$. Since $l\ge b$, the error on the full set is then at most $ml$, so this node has at most $2ml$ labels. Only bounds on its strict ancestors were used.
++since ancestor sizes grow by a factor at least $3/2$. The full-set estimate closes the induction on the depth. The root has exactly $mr$ labels, so its error is zero. Choose $m_0$ large enough that $C'_{h,t}\sqrt{\log(2+m)/(mb)}\le1$. Since $l\ge b$, the error on the full set is then at most $ml$, so this node has at most $2ml$ labels. Only bounds on its strict ancestors were used.
+ 
+ Within each terminal block, the mean of the count in any one colour at each test thus differs from $m\mu(T)$ by $O_{h,t}(\sqrt{m\log(2+m)/b})\le1$. Equation~\eqref{eq:bin} and the same dyadic summation give a probability at most $C_{h,t}m^{t/h}e^{-m/h}$ of violating any test for a specified colour. The loss of one in its mean is absorbed in the constant. A union bound over fewer than $2b$ colours gives conditional block success probability at least $1/2$ for small enough $\kappa$. Here success means meeting every test for those colours, so different blocks can be handled independently. There are $B\le r/b$ terminal blocks and $B-1$ splits. In parent-first order, every good split has probability at least $1/2$ conditional on the previously exposed allocations. Given all splits, the terminal draws in different blocks are independent. On good splits the joint success probability is thus at least $2^{-B}$ conditionally and $2^{-(2B-1)}$ overall. Consequently $-\log p_E\le 2(\log 2)r/b\le C_{h,t} R$.
+ 
+ Finally $R\ge1$ implies $m\le r$ for large $m$. By \eqref{eq:lower}, $p_E\le h e^{-cR}$, giving the matching bound on $-\log p_E$ for large $R$. For $1\le R$ bounded use \eqref{eq:lower} again to bound failure away from zero. This proves Theorem~\ref{th:tail}.
+ 
+-\clearpage
+-\section{Scope and checks}
+-\paragraph{What is fixed.}
+-All geometric constants may depend on $h$. The full product statement in the appendix is optional. No Ramsey number enters Theorems 1--3. The number of budget lists and the binomial estimates depend on fixed $t$. The proof does not give the same error for $t$ growing with $r$. The sites in the lower bound are chosen to match the budget allocation. Equal site sizes for every $t$ would not justify the second term. We do not claim these sites minimize the probability exactly.
++\section{Discussion}\label{sec:discussion}
++
++The geometric constants are uniform in the configuration, depending only on $h$, whereas the probability estimates also depend on the fixed tolerance $t$. The construction is not intended to give numerically small constants. In particular, the explicit recombination bound of Lemma~\ref{lem:box} avoids a Ramsey number in Theorems~\ref{th:window}--\ref{th:tests}, but the subsequent scale-separation constants may still be large.
+ 
+-\paragraph{A consistency check.}
++The lower-bound sites are populated according to the allocation of the deletion budget; simply using equal site sizes for every $t$ would not establish the second-order term. We do not assert that these configurations minimize the success probability exactly, or that the same error term holds when $t$ grows with $r$. Nor do the present bounds identify the limiting window profile.
++
++\paragraph{Two elementary cases.}
+ For $h=1$ the problem is collecting every colour at least $t+1$ times. The formula reduces to $r\log r+t r\log\log r+O_{t,\rho}(r)$. For $h=2$ on a real line, if the positions are distinct, failure has a direct ordered-cut test. Allow an empty prefix or suffix. A prefix deficient in one colour and the complementary suffix deficient in another colour form a witness whenever the two counts sum to at most $t$. This includes emptying one colour. Conversely disjoint nonempty intervals admit a separating cut, and an empty colour is already a witness. In particular at $t=1$ one side may use the entire budget. A calibration using only empty colours on both sides would omit the second term.
+ 
+-\paragraph{Status.}
+-The companion script \texttt{verification/code/window.py} checks finite examples, the witness construction, coefficient allocations, and the width inequality in small cases. It cannot certify the general proof. The explicit row bound in Lemma 5 does not by itself give practical sample-size constants. This manuscript has not undergone external peer review, formal verification or a complete literature priority audit.
++\paragraph{Formal verification.}
++A separate Lean development (verification release v0.5.0) formalizes the complete statements of Theorems~\ref{th:window}, \ref{th:tail} and \ref{th:tests}, including quantile attainment in the stated asymptotic regime, positivity of the worst success probability for sufficiently large $m$, and the uniform scale bounds. The respective unconditional declarations are \texttt{Vale.windowTheorem1}, \texttt{Vale.windowTheorem2} and \texttt{Vale.windowTheorem3}. The development uses Lean 4.34.1 with a pinned Mathlib revision; the dependencies of the three main proofs contain only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formalization sometimes uses alternative intermediate arguments (in particular for inner approximation and the block-allocation estimate). The original geometric and probabilistic proofs are presented here. The optional appendix and the companion manuscript are outside the scope of the complete formalization.
++
++Finite checks in \texttt{verification/code/window.py} provide additional consistency tests, independently of the general formal proofs. The manuscript has not been externally refereed; no claim of a complete priority audit or of verification by an independent kernel is made.
+ 
+ \appendix
+ \section{Independent choices at every coordinate}\label{app:ramsey}
+-The following stronger selection principle was used in an earlier proof. Its length $L_{\rm box}$ is unrelated to the explicit $L$ in Lemma~\ref{lem:box}. This appendix is independent of Sections 3--8 except for the terminology and hypotheses of Section 2.
++For completeness we record a stronger selection principle, using finite Ramsey theory. Its length $L_{\rm box}$ is unrelated to the explicit $L$ in Lemma~\ref{lem:box}. This argument is independent of the main proof, apart from the terminology and initial-family property of Section~\ref{sec:tests}.
+ 
+ \paragraph{Full product statement.}
+ There is an integer $L_{\mathrm{box}}=L_{\mathrm{box}}(h)\ge2$ with the following property. Given $L_{\mathrm{box}}$ ordered covers from one initial family of Section 2, indexed by distinct occurrence tags called times, one can choose two times for each of the $h$ coordinates, with all $2h$ times distinct, such that every transversal obtained by choosing either time independently at every coordinate still covers $E$.
+@@ -309,23 +339,28 @@
+ \begin{proof}
+ For each $q\le h$, colour every increasing $q$-tuple of times by the truth table, over all surjections $f:[h]\to[q]$, of whether taking coordinate $i$ at the $f(i)$th of those times gives a cover. By the finite Ramsey theorem, applied successively, for sufficiently large $L_{\mathrm{box}}$ there is a subsequence of length at least $4h+4$ homogeneous for every $q$. Call a surjection valid if its truth value there is true. At least the pattern with one time is valid.
+ 
+-Choose a valid pattern using the largest possible number $q$ of distinct times. Suppose some time block contains two different coordinates $i,j$. Fix the other $q-1$ times leaving a gap of $h+1$ available times at the position of this block. At each available time retain the caps of the block except for one of $i,j$, choosing the omission independently. Include the fixed caps outside the block. The retained caps cannot cover $E$. Indeed, a covering subcollection would contain a transversal by Section 2. It has to use both $i$ and $j$. No available time retains both, so at least two times occur in the block, and the other $q-1$ blocks still use their fixed times. This would produce a valid pattern with at least $q+1$ times.
++Choose a valid pattern using the largest possible number $q$ of distinct times. Suppose some time block contains two different coordinates $i,j$. Fix the other $q-1$ times leaving a gap of $h+1$ available times at the position of this block. At each available time retain the caps of the block except for one of $i,j$, choosing the omission independently. Include the fixed caps outside the block. The retained caps cannot cover $E$. Indeed, a covering subcollection would contain a transversal by Section~\ref{sec:tests}. It has to use both $i$ and $j$. No available time retains both, so at least two times occur in the block, and the other $q-1$ blocks still use their fixed times. This would produce a valid pattern with at least $q+1$ times.
+ 
+ Take a point of $E$ missed by everything retained. At each of the $h+1$ available times it must lie in the omitted cap, since restoring the entire block at that time completes the fixed caps to a cover. At a time omitting $i$ the point lies in its $i$-cap, and at a time omitting $j$ it misses the retained $i$-cap. Thus the $h+1$ caps at coordinate $i$ realize all binary membership patterns on points of $E$. This is impossible in dimension $d\le h-1$. Indeed one may move the boundaries slightly on the finite list of witnessing points to make all signs strict. Then $l$ hyperplanes have at most $\sum_{j=0}^d\binom lj<2^l$ open regions for $l>d$.
+ Hence the pattern uses $h$ distinct times. Use consecutive pairs in the order prescribed by the pattern. Every choice has that same valid order.
+ \end{proof}
+ 
+-\section*{Provenance}
+-This is an unrefereed manuscript. ChatGPT assisted with proof development, drafting and computational checks. The mathematical arguments are given in the text. The finite checks do not verify the general theorems.
++\section*{Acknowledgments and verification disclosure}
++ChatGPT assisted with the development and presentation of the mathematical arguments, the Lean formalization and computational checks. The proof and formalized statements are included in the accompanying research materials. This is an unrefereed manuscript.
+ 
+-\begin{thebibliography}{9}\small\raggedright
+-\bibitem{AW} G. Averkov and R. Weismantel, \emph{Transversal numbers over subsets of linear spaces}. \href{https://arxiv.org/abs/1002.0948}{arXiv:1002.0948}.
+-\bibitem{Cho} M. Cho, A. F. Holmsen, A. Jung and H. Liu, \emph{Strong invariants and Tverberg numbers in convexity spaces}. \href{https://arxiv.org/abs/2607.29403}{arXiv:2607.29403}.
+-\bibitem{ER} P. Erd\H{o}s and A. R\'enyi, \emph{On a classical problem of probability theory}. \href{https://static.renyi.hu/renyi_cikkek/1961_on_a_classical_problem_of_probability_theory.pdf}{1961, pp.~215--220}.
+-\bibitem{KPT} C. Keller, S. Parvatikar and T. Tran, \emph{On colorful Helly numbers and the growth of Tverberg numbers}. \href{https://arxiv.org/abs/2608.06437}{arXiv:2608.06437}.
+-\bibitem{DL} J. A. De Loera, R. N. La Haye, D. Rolnick and P. Sober\'on, \emph{Quantitative Tverberg theorems over lattices and other discrete sets}. \href{https://arxiv.org/abs/1603.05525}{arXiv:1603.05525}.
+-\bibitem{DH} J. A. De Loera and T. Hogan, \emph{Stochastic Tverberg theorems with applications in multiclass logistic regression, separability, and centerpoints of data}. \href{https://arxiv.org/abs/1907.09698}{arXiv:1907.09698}.
+-\bibitem{S} P. Sober\'on, \emph{Robust Tverberg and colourful Carath\'eodory results via random choice}. \href{https://arxiv.org/abs/1606.08790}{arXiv:1606.08790}.
+-\bibitem{old} A. Vale, \emph{The Helly number as a threshold for random Tverberg partitions}. Companion preprint, 31 December 2026.
++\begin{thebibliography}{99}\small\raggedright
++\bibitem{AW} G. Averkov and R. Weismantel, \emph{Transversal numbers over subsets of linear spaces}, Adv. Geom. \textbf{12} (2012), 19--28, \href{https://arxiv.org/abs/1002.0948}{arXiv:1002.0948}.
++\bibitem{Cho} M. Cho, A. F. Holmsen, A. Jung, and H. Liu, \emph{Strong invariants and Tverberg numbers in convexity spaces}, \href{https://arxiv.org/abs/2607.29403v1}{arXiv:2607.29403v1} (2026).
++\bibitem{DH} J. A. De Loera and T. Hogan, \emph{Stochastic Tverberg theorems with applications in multiclass logistic regression, separability, and centerpoints of data}, SIAM J. Math. Data Sci. \textbf{2} (2020), 1151--1166, \href{https://doi.org/10.1137/19M1277102}{doi:10.1137/19M1277102}; preprint \href{https://arxiv.org/abs/1907.09698}{arXiv:1907.09698}.
++\bibitem{DL} J. A. De Loera, R. N. La Haye, D. Rolnick, and P. Sober\'on, \emph{Quantitative Tverberg theorems over lattices and other discrete sets}, Discrete Comput. Geom. \textbf{58} (2017), 435--448, \href{https://arxiv.org/abs/1603.05525}{arXiv:1603.05525}.
++\bibitem{DP} K. Dutta and K. Pisula, \emph{Near-optimal centerpoints in polynomial time in the ambient dimension}, \href{https://arxiv.org/abs/2611.24780v1}{arXiv:2611.24780v1} (2026).
++\bibitem{ER} P. Erd\H{o}s and A. R\'enyi, \emph{On a classical problem of probability theory}, Magyar Tud. Akad. Mat. Kutat\'o Int. K\H{o}zl. \textbf{6} (1961), 215--220. \href{https://static.renyi.hu/renyi_cikkek/1961_on_a_classical_problem_of_probability_theory.pdf}{Full text}.
++\bibitem{KPT} C. Keller, S. Parvatikar, and T. Tran, \emph{On colorful Helly numbers and the growth of Tverberg numbers}, \href{https://arxiv.org/abs/2608.06437v3}{arXiv:2608.06437v3} (2026).
++\bibitem{LS} A. Lopez and P. Sober\'on, \emph{Discrepancy theory, Tverberg's theorem, and regression depth}, \href{https://arxiv.org/abs/2609.24775v1}{arXiv:2609.24775v1} (2026).
++\bibitem{LSCount} A. Lopez and P. Sober\'on, \emph{Asymptotically sharp bounds for the number of Tverberg partitions}, \href{https://arxiv.org/abs/2612.22686v1}{arXiv:2612.22686v1} (2026).
++\bibitem{ORST} D. Oliveros, \'E. Rold\'an, P. Sober\'on, and A. J. Torres, \emph{Tverberg partition graphs}, \href{https://arxiv.org/abs/2310.08563v1}{arXiv:2310.08563v1}; SIAM J. Discrete Math. \textbf{39} (2025), 863--880, \href{https://doi.org/10.1137/23M1610938}{doi:10.1137/23M1610938}.
++\bibitem{S} P. Sober\'on, \emph{Robust Tverberg and colourful Carath\'eodory results via random choice}, Combin. Probab. Comput. \textbf{27} (2018), 427--440, \href{https://doi.org/10.1017/S0963548317000591}{doi:10.1017/S0963548317000591}; preprint \href{https://arxiv.org/abs/1606.08790}{arXiv:1606.08790}.
++\bibitem{Tverberg} H. Tverberg, \emph{A generalization of Radon's theorem}, J. London Math. Soc. \textbf{41} (1966), 123--128, \href{https://doi.org/10.1112/jlms/s1-41.1.123}{doi:10.1112/jlms/s1-41.1.123}.
++\bibitem{old} A. Vale, \emph{The Helly number as a threshold for random Tverberg partitions}, companion preprint, December 31, 2026.
+ \end{thebibliography}
+ \end{document}

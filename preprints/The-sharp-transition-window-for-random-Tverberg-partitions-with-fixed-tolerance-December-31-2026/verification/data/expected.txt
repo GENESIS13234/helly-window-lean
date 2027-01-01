@@ -1,0 +1,9 @@
+Witness sites, deletion vs occupancy counts: 15949 words
+Line, ordered cuts vs deletion: 25377 words, 72 one-step inequalities
+Line, four-time product choices checked: 330
+Budget offsets and label rounding: 5538 numerical checks
+h=3 sites, r=5. Exact success counts / total, columns t=0,1,2
+(10, 10, 10) [829956771916453125000, 504533983800065625000, 148894362414315000000] / 931322574615478515625
+(14, 8, 8) [840672611899903125000, 519454376848706250000, 173352026647800000000] / 931322574615478515625
+(16, 7, 7) [852177379878746250000, 544668659521869750000, 176096939937828000000] / 931322574615478515625
+Finite checks PASS. No inference of asymptotics from experiments.

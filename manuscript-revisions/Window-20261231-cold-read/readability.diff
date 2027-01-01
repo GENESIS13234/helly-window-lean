@@ -1,0 +1,84 @@
+--- base.tex
++++ main.tex
+@@ -82,7 +82,7 @@
+ The estimates in Theorem~\ref{th:tail} are uniform over $E$ with the given Helly number $h$. In particular, \eqref{eq:suc} asserts strict positivity of $p_E$ throughout its stated domain.
+ 
+ \subsection*{The two scales}
+-A minimal infeasible convex family yields $h$ witness sites, as shown in Section~\ref{sec:lower}. At each site, success is governed by a multiple coupon collector problem: a site required to retain every colour after up to $t_i$ deletions has a transition near $r\log r+t_i r\log\log r$ labels. The minimum deletion cost for making all sites deficient is the sum of their least colour occupancies. This suggests that the single budget $\sum_i t_i=t$ contributes the second term $tr\log\log r$, rather than $htr\log\log r$. The main obstacle is the upper bound: a general configuration need not be supported on these witness sites, and counting every possible geometric obstruction introduces an additional logarithmic term. The deterministic test theorem in Section~\ref{sec:tests} resolves this issue by retaining a bounded number of tests at each scale.
++A minimal infeasible convex family yields $h$ witness sites, as shown in Section~\ref{sec:lower}. At each site, success is governed by a multiple coupon collector problem: a site required to retain every colour after up to $t_i$ deletions has a transition near $r\log r+t_i r\log\log r$ labels. Writing $X_{ic}$ for the number of labels of colour $c$ at site $i$, the minimum deletion cost for making all sites deficient is $\sum_i\min_c X_{ic}$: the labels at distinct sites are disjoint, and the least costly colour can be chosen separately at each site. This suggests that the single budget $\sum_i t_i=t$ contributes the second term $tr\log\log r$, rather than $htr\log\log r$. The main obstacle is the upper bound: a general configuration need not be supported on these witness sites, and counting every possible geometric obstruction introduces an additional logarithmic term. The deterministic test theorem in Section~\ref{sec:tests} resolves this issue by retaining a bounded number of tests at each scale.
+ 
+ \subsection*{Relation to existing bounds}
+ The case $h=1$ is precisely the classical multiple coupon collector problem, for which Erd\H{o}s and R\'enyi \cite[eq.~(2)]{ER} obtained a limiting distribution. For prescribed Euclidean inputs, Sober\'on \cite[Theorem 6.4]{S} gives a high-probability guarantee for random tolerant partitions. Oliveros, Rold\'an, Sober\'on and Torres \cite[Theorem 1.4]{ORST} obtain a related random partition estimate in their study of Tverberg partition graphs. The estimates of Dutta and Pisula \cite[Lemma 3]{DP} again apply to random Euclidean colourings, with a sufficient sample size of order $dr^2\log r$ at zero tolerance. De Loera and Hogan \cite[Corollary 2.8]{DH} consider random allocation of points sampled from distributions balanced about a point. Our estimates are uniform over deterministic configurations, with no assumption of a sampling distribution on locations.
+@@ -117,6 +117,8 @@
+ Constants here and below may be very large. The tests need not be halfspaces.
+ \end{theorem}
+ 
++In this statement $\mu(T)=|T|/n$. The mass of a test is compared with the weight of its own coordinate $i$; the scale $2^j\epsilon$ measures the surplus above $b_i$, up to the factor $c_h$. The list is fixed, whereas the coordinate and test witnessing a particular cover may vary with the cover.
++
+ We first group covers using a one-sided approximation in label space. This alone does not give the required constant number of tests at an arbitrarily fine scale; its role is to supply the initial families and the local tests in the recursive construction.
+ 
+ \begin{lemma}[Inner approximation]\label{lem:inner}
+@@ -188,7 +190,7 @@
+ \begin{proof}
+ Fix one tuple. Write $T_i$ for the labels hit by its effective $i$-set alone. These disjoint sets include $B_i$ and have mass at least $b_i-(h-1)\delta$ by bounding the other sets. Let $M_i$ consist of the labels of $T_i$ absent from the effective $i$-set of at least one tuple. For each $x\in M_i$ choose one such tuple $H^x$. Any single tuple makes at most $hsn$ labels in $T_i$ cease to belong exclusively to $i$, by the diameter hypothesis.
+ 
+-Form a graph on $M_i$ by joining $x,y$ if in $H^x$ the label $y$ ceases to be exclusive to $i$, or conversely. If $M_i$ is nonempty then $hsn\ge1$. Every induced subgraph has average degree at most $2(hsn-1)$, as the chosen tuple already loses its own label. Greedy deletion gives an independent set of size at least $|M_i|/(2hsn)$.
++Form a graph on $M_i$ by joining $x,y$ if in $H^x$ the label $y$ ceases to be exclusive to $i$, or conversely. If $M_i$ is nonempty then $hsn\ge1$. Every induced subgraph has average degree at most $2(hsn-1)$, as the chosen tuple already loses its own label. To obtain an independent set, choose a vertex of at most the current average degree, retain it, and discard it and its neighbours; repeat on the remaining induced graph. Each step discards at most $2hsn$ vertices, giving an independent set of size at least $|M_i|/(2hsn)$.
+ An independent set of size $h$ is impossible. Its labels have distinct chosen tuples, since $H^x=H^y$ would lose both $x$ and $y$ and hence create an edge. Use Lemma~\ref{lem:box}(a) on those tuples. If the $i$-source is $H^x$, its $i$-set misses $x$. Each other selected set comes from some $H^y$ with $y\ne x$. By independence $x$ is still exclusive to $i$ in $H^y$, so none of these other sets contains $x$. This contradicts coverage on the labels. Thus $\mu(M_i)\le2h^2s$. Take $B'_i=T_i\setminus M_i$. These sets contain the old cores, and $C_0=(h-1)+2h^2$ suffices.
+ \end{proof}
+ 
+@@ -228,13 +230,13 @@
+ \]
+ Their number is bounded in terms of $h$.
+ 
+-If every node had an undetected tuple, select one in each. Every transversal of these selected caps covering $E$ would then have corresponding cores missing mass at most $G W$. Indeed, a larger precomputed gap would be hit in less than a $1/h$ fraction by each of the $h$ caps, which is impossible. Apply \eqref{eq:metric} to the selected tuples with assigned sets the cores, $v=(h-1)W$, $u=GW$. This contradicts the separated coordinate since $KW/4>2h(h-1)W+4GW$. Hence one whole node can be removed using its tests.
++The gaps and tests are fixed by the cores of the selected nodes, before choosing any representatives. Suppose each of these nodes has a tuple undetected by the tests assigned to it, and choose one such tuple per node. A transversal of the chosen tuples that covers $E$ must cover the gap left by its chosen cores. If this precomputed gap had mass greater than $GW$, every cap of the transversal would meet less than a $1/h$ share of the gap, since its tuple is undetected. The $h$ caps could not cover the gap. Consequently every covering transversal has corresponding cores missing mass at most $GW$. Apply \eqref{eq:metric} to the selected tuples with assigned sets the cores, $v=(h-1)W$, $u=GW$. This contradicts the separated coordinate since $KW/4>2h(h-1)W+4GW$. Hence one whole node can be removed using its tests.
+ \end{proof}
+ 
+ \begin{proof}[Completion of Theorem~\ref{th:tests}]
+ Process the dyadic buckets $(W/2,W]$ for $W=1,1/2,1/4,\dots$ in decreasing order, stopping at the last $W\ge\epsilon$. When a node with $w\le\epsilon$ is created, use its first core as a final test, whose mass is at least $b_1-\epsilon$. Do not put it in a bucket or split it. In each bucket with $w>\epsilon$ first eliminate whole nodes by Lemma~\ref{lem:prune} until at most $L^h$ remain. These nodes are incomparable by \eqref{eq:ratio}. Split just those remaining nodes.
+ 
+-The number entering any bucket is bounded: each comes from the root or from a surviving parent in one of at most $2+\lceil\log_2(1/c_*)\rceil$ earlier buckets. Each such bucket has boundedly many surviving parents and each produces at most $N$ children. Likewise all terminal nodes come from boundedly many buckets next to $\epsilon$, or from the root. Thus the number of elimination, split and terminal tests has the asserted per-scale bounds. A split test has surplus at least $W/(4Q)$, and an elimination test has surplus at least $W$. Reindexing the buckets from the last upwards gives the stated scales $2^j\epsilon$, within a factor two. The initial bounded family reduction costs only another constant factor. Every tuple is detected when removed or at termination.
++The number entering any bucket is bounded. If a child of scale $w'$ enters $(W/2,W]$, its parent's scale $w$ satisfies $W<w\le W/c_*$ by \eqref{eq:ratio} and the bucket order. Thus its parent occurs in one of at most $2+\lceil\log_2(1/c_*)\rceil$ earlier buckets. Each such bucket retains at most $L^h$ parents, each producing at most $N$ children. This bounds the number of entering nodes, and hence also the number of eliminations, independently of the depth of the tree. Likewise a terminal child of scale $w'\le\epsilon$ has a parent of scale $\epsilon<w\le\epsilon/c_*$, so all terminal nodes come from boundedly many buckets next to $\epsilon$, or from the root. Thus the number of elimination, split and terminal tests has the asserted per-scale bounds. A split test has surplus at least $W/(4Q)$, and an elimination test has surplus at least $W$. Reindexing the buckets from the last upwards gives the stated scales $2^j\epsilon$, within a factor two. The initial bounded family reduction costs only another constant factor. Every tuple is detected when removed or at termination.
+ \end{proof}
+ 
+ \section{The upper bound for the failure probability}\label{sec:upper}
+@@ -248,7 +250,13 @@
+ \begin{equation}\label{eq:budget}
+  b_i=\frac1h+\left(t_i-\frac th\right)\frac{\log m}{m},\qquad \epsilon=1/m .
+ \end{equation}
+-The weights sum to one, and for sufficiently large $m$ (depending only on $h,t$) each is at least $1/(2h)$. Thus Theorem~\ref{th:tests} applies. The logarithmic adjustment to the weights is the step that balances the different allocations of the same deletion budget.
++The weights sum to one, and for sufficiently large $m$ (depending only on $h,t$) each is at least $1/(2h)$. Thus Theorem~\ref{th:tests} applies. The logarithmic adjustment balances the allocations: increasing $t_i$ increases the small-count prefactor $m^{t_i}$, but also increases $b_i$. In fact,
++\[
++ m^{t_i}e^{-mb_i}
++ =m^{t_i}e^{-m/h}m^{-(t_i-t/h)}
++ =m^{t/h}e^{-m/h}=R/r .
++\]
++Thus the contribution for a specified colour is on the same scale for every coordinate and every budget list.
+ 
+ For $X\sim\mathrm{Bin}(N,1/r)$ and fixed $k$,
+ \begin{equation}\label{eq:bin}
+@@ -276,7 +284,7 @@
+ \]
+ Indeed $N_i/r$ is between constant multiples of $m$, the falling factorial of fixed order $t_i$ is at least a constant times $N_i^{t_i}$, and $(1-1/r)^{N_i}\ge\exp(-N_i/r-C N_i/r^2)$.
+ 
+-Within a site the counts are not independent. Instead, the probability that all counts exceed $t_i$ is at most the product of their marginal probabilities. To check this, condition on one count. The probability that a specified set of other counts all exceed their thresholds decreases with that count by coupling the remaining draws. Its covariance with the increasing indicator for the first count is nonpositive. Repeat for subsets of colours. Hence a low count occurs at that site with probability at least $1-\exp(-c_{h,t}R)$. Sites are independent. If every site has a low count, at most $t$ deletions suffice. This proves \eqref{eq:lower}.
++Within a site the counts are not independent. Instead, the probability that all counts exceed $t_i$ is at most the product of their marginal probabilities. To check this, condition on one count. The probability that a specified set of other counts all exceed their thresholds decreases with that count by coupling the remaining draws. Its covariance with the increasing indicator for the first count is nonpositive. Repeat for subsets of colours. The probability that no colour has a low count at site $i$ is therefore at most $(1-c_{h,t}R/r)^r\le\exp(-c_{h,t}R)$. The exponent here includes the factor $r$ from the $r$ possible colours. Site events are independent, because the sets of labels at distinct sites are disjoint. If every site has a low count, choose one such colour per site; at most $\sum_i t_i=t$ deletions make all sites deficient. This proves \eqref{eq:lower}.
+ 
+ \begin{proof}[Proof of Theorem~\ref{th:window}]
+ At $m=h\log r+t\log\log r+x+O(1/r)$ for fixed real $x$, both $m\ge m_0(h,t)$ and $m\le r$ hold for large $r$, and we have $R\to h^{t/h}e^{-x/h}$. Taking $x$ sufficiently positive or negative in \eqref{eq:upper} and \eqref{eq:lower} gives \eqref{eq:window}, including the upper bound on the width.
+@@ -311,7 +319,13 @@
+ \]
+ since ancestor sizes grow by a factor at least $3/2$. The full-set estimate closes the induction on the depth. The root has exactly $mr$ labels, so its error is zero. Choose $m_0$ large enough that $C'_{h,t}\sqrt{\log(2+m)/(mb)}\le1$. Since $l\ge b$, the error on the full set is then at most $ml$, so this node has at most $2ml$ labels. Only bounds on its strict ancestors were used.
+ 
+-Within each terminal block, the mean of the count in any one colour at each test thus differs from $m\mu(T)$ by $O_{h,t}(\sqrt{m\log(2+m)/b})\le1$. Equation~\eqref{eq:bin} and the same dyadic summation give a probability at most $C_{h,t}m^{t/h}e^{-m/h}$ of violating any test for a specified colour. The loss of one in its mean is absorbed in the constant. A union bound over fewer than $2b$ colours gives conditional block success probability at least $1/2$ for small enough $\kappa$. Here success means meeting every test for those colours, so different blocks can be handled independently. There are $B\le r/b$ terminal blocks and $B-1$ splits. In parent-first order, every good split has probability at least $1/2$ conditional on the previously exposed allocations. Given all splits, the terminal draws in different blocks are independent. On good splits the joint success probability is thus at least $2^{-B}$ conditionally and $2^{-(2B-1)}$ overall. Consequently $-\log p_E\le 2(\log 2)r/b\le C_{h,t} R$.
++Within each terminal block, the mean of the count in any one colour at each test thus differs from $m\mu(T)$ by $O_{h,t}(\sqrt{m\log(2+m)/b})\le1$. Equation~\eqref{eq:bin} and the same dyadic summation give a probability at most $C_{h,t}m^{t/h}e^{-m/h}$ of violating any test for a specified colour. The loss of one in its mean is absorbed in the constant. Given the split allocations, the preceding estimate is for a specified colour, allowing any test to be violated. A union bound over fewer than $2b$ colours bounds the conditional block failure probability by
++\[
++ 2b C_{h,t}m^{t/h}e^{-m/h}\le 2 C_{h,t}\kappa\le 1/2
++\]
++for small enough $\kappa$. This does not use independence of the counts within the block. Here block success means meeting every test for those colours.
++
++There are $B\le r/b$ terminal blocks and $B-1$ splits. In parent-first order, every good split has probability at least $1/2$ conditional on the previously exposed allocations and good earlier splits. Given all split allocations, the terminal draws in different blocks are independent. On good splits the probability that all blocks succeed is thus at least $2^{-B}$ conditionally. Multiplying by the probability of good splits gives the overall lower bound $2^{-(B-1)}2^{-B}=2^{-(2B-1)}$. Consequently $-\log p_E\le 2(\log 2)r/b\le C_{h,t} R$.
+ 
+ Finally $R\ge1$ implies $m\le r$ for large $m$. By \eqref{eq:lower}, $p_E\le h e^{-cR}$, giving the matching bound on $-\log p_E$ for large $R$. For $1\le R$ bounded use \eqref{eq:lower} again to bound failure away from zero. This proves Theorem~\ref{th:tail}.
+ 

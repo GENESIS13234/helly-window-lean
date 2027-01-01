@@ -1,0 +1,6 @@
+* -text
+*.pdf binary
+*.md diff
+*.lean diff
+*.py diff
+*.tex diff

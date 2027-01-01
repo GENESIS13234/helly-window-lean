@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.Lemma5",
+  "solution_module": "Vale.Recombination",
+  "theorem_names": [
+    "Vale.lemma5a",
+    "Vale.lemma5b"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,271 @@
+command: lake env comparator C_logs/StrictMainWindow.json
+2026-12-31T15:54:15Z
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Building ComparatorChallenges.MainWindow
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build ComparatorChallenges.MainWindow
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [2102/2102] Built ComparatorChallenges.MainWindow (5.9s)
+warning: ComparatorChallenges/MainWindow.lean:123:8: declaration uses `sorry`
+warning: ComparatorChallenges/MainWindow.lean:124:8: declaration uses `sorry`
+warning: ComparatorChallenges/MainWindow.lean:125:8: declaration uses `sorry`
+Build completed successfully (2102 jobs).
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec <verification-workspace>/deps/verifier/lean4export/.lake/build/bin/lean4export ComparatorChallenges.MainWindow -- Quot Quot.mk Quot.lift Quot.ind Vale.windowTheorem1 Vale.windowTheorem2 Vale.windowTheorem3 propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Vale.windowTheorem1, Vale.windowTheorem2, Vale.windowTheorem3, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.MainWindow
+Building Vale.WindowResults
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build Vale.WindowResults
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [2220/2237] Replayed Vale.WindowInner
+warning: Vale/WindowInner.lean:204:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vale/WindowInner.lean:201:8: automatically included section variable(s) unused in theorem `_private.Vale.WindowInner.0.Vale.WindowInner.sortedRank_lt`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Vale/WindowInner.lean:253:17: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+warning: Vale/WindowInner.lean:241:0: automatically included section variable(s) unused in theorem `Vale.WindowInner.unionsOfLibraries`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Vale/WindowInner.lean:278:8: automatically included section variable(s) unused in theorem `_private.Vale.WindowInner.0.Vale.WindowInner.maskApprox`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Vale/WindowInner.lean:360:21: This simp argument is unused:
+  mem_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [S, cut, mem_univ, true_and, positive] at hc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowInner.lean:360:32: This simp argument is unused:
+  mem_univ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [S, cut, mem_filter, true_and, positive] at hc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowInner.lean:360:41: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [S, cut, mem_filter, mem_univ, positive] at hc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowInner.lean:346:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Vale/WindowInner.lean:390:34: `if_false` has been deprecated: Use `ite_false` instead
+info: Vale/WindowInner.lean:395:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Vale/WindowInner.lean:396:15: `if_true` has been deprecated: Use `ite_true` instead
+info: Vale/WindowInner.lean:401:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Vale/WindowInner.lean:392:4: Unused tactic linter: `congr 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Vale/WindowInner.lean:398:4: Unused tactic linter: `congr 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Vale/WindowInner.lean:447:8: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Vale/WindowInner.lean:511:7: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Vale/WindowInner.lean:559:7: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Vale/WindowInner.lean:608:7: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2228/2237] Replayed Vale.WindowLower
+warning: Vale/WindowLower.lean:151:43: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Vale/WindowLower.lean:156:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Vale/WindowLower.lean:291:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Vale/WindowLower.lean:294:20: `if_true` has been deprecated: Use `ite_true` instead
+warning: Vale/WindowLower.lean:295:20: `if_false` has been deprecated: Use `ite_false` instead
+warning: Vale/WindowLower.lean:515:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2233/2237] Replayed Vale.WindowLog
+warning: Vale/WindowLog.lean:124:37: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Vale/WindowLog.lean:180:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Vale/WindowLog.lean:182:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Vale/WindowLog.lean:265:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Vale/WindowLog.lean:262:38: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [he, f, atSite, coin, zcoin]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowLog.lean:267:10: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f, atSite, coin, zcoin, eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowLog.lean:262:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Vale/WindowLog.lean:268:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Vale/WindowLog.lean:301:34: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coin, hp, hp1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowLog.lean:358:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Vale/WindowLog.lean:388:59: This simp argument is unused:
+  prod_div_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uniformAvg, Fintype.card_fun, Nat.cast_pow, prod_const, card_univ, mul_pow, iid, div_eq_mul_inv,
+    mul_inv_rev, Finset.sum_mul, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowLog.lean:389:6: This simp argument is unused:
+  prod_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uniformAvg, Fintype.card_fun, Nat.cast_pow, prod_div_distrib, card_univ, mul_pow, iid,
+    div_eq_mul_inv, mul_inv_rev, Finset.sum_mul, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowLog.lean:389:18: This simp argument is unused:
+  card_univ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uniformAvg, Fintype.card_fun, Nat.cast_pow, prod_div_distrib, prod_const, mul_pow, iid,
+    div_eq_mul_inv, mul_inv_rev, Finset.sum_mul, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowLog.lean:389:29: This simp argument is unused:
+  mul_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uniformAvg, Fintype.card_fun, Nat.cast_pow, prod_div_distrib, prod_const, card_univ, iid,
+    div_eq_mul_inv, mul_inv_rev, Finset.sum_mul, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowLog.lean:395:70: This simp argument is unused:
+  mul_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.prod_mul_distrib, Finset.prod_const, card_univ, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowLog.lean:398:20: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uniformAvg, Fintype.card_sum, div_eq_mul_inv, inv_pow, Finset.sum_mul, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowLog.lean:399:4: This simp argument is unused:
+  inv_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uniformAvg, Fintype.card_fun, Fintype.card_sum, div_eq_mul_inv, Finset.sum_mul, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowLog.lean:399:13: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uniformAvg, Fintype.card_fun, Fintype.card_sum, div_eq_mul_inv, inv_pow, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Vale/WindowLog.lean:508:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vale/WindowLog.lean:509:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vale/WindowLog.lean:517:2: Unused tactic linter: `change
+  (uniformAvg
+      (fun u : D → Fin l =>
+        uniformAvg
+          (fun v : D → Fin r =>
+            if Sat T k (fun j => if s j then Sum.inl (u j) else Sum.inr (v j)) then (1 : ℝ) else 0))) =
+    _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Vale/WindowLog.lean:598:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vale/WindowLog.lean:686:25: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Vale/WindowLog.lean:828:23: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2234/2237] Replayed Vale.WindowBlockScale
+warning: Vale/WindowBlockScale.lean:189:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Vale/WindowBlockScale.lean:190:33: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Vale/WindowBlockScale.lean:193:38: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Build completed successfully (2237 jobs).
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec <verification-workspace>/deps/verifier/lean4export/.lake/build/bin/lean4export Vale.WindowResults -- Quot Quot.mk Quot.lift Quot.ind Vale.windowTheorem1 Vale.windowTheorem2 Vale.windowTheorem3 propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Vale.windowTheorem1, Vale.windowTheorem2, Vale.windowTheorem3, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Vale.WindowResults
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+strict_comparator_exit=0
+2026-12-31T15:56:08Z

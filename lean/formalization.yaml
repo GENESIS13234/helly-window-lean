@@ -1,0 +1,603 @@
+version: v0.5
+project:
+  name: Vale mathematics collection
+  description: Finite geometric and counting results for tolerant random Tverberg
+    partitions
+  authors:
+  - Aster Vale
+  license: Apache-2.0
+sources:
+- title: The sharp transition window for random Tverberg partitions with fixed tolerance
+  authors:
+  - Aster Vale
+  type: preprint
+  relationship: formalizes
+  id: ../preprints/The-sharp-transition-window-for-random-Tverberg-partitions-with-fixed-tolerance-December-31-2026/paper.pdf
+  location: Theorems 1–3 of the fixed-tolerance window paper, with proved dependencies
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+    tool_setup: Lean 4.34.1, mathlib v4.34.1, Lake and Comparator
+  notes: AI-assisted formalization, proofs, test scripts and internal review.
+status:
+  scope: All three main statements of the fixed-tolerance window paper, as exact Lean
+    target propositions. The companion paper remains outside this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Vale.nodeUpper
+    file: Vale/Bounds.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.gapHeavy
+    file: Vale/Bounds.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.pruneBucket
+    file: Vale/Bucket.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.hellyBucket
+    file: Vale/Bucket.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.clusterGap
+    file: Vale/Cluster.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.clusterNet
+    file: Vale/Cluster.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.descendantInside
+    file: Vale/Cluster.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.descendantSeparation
+    file: Vale/Cluster.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.splitRatio
+    file: Vale/Cluster.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.clusterOfPacking
+    file: Vale/Cluster.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.greedyIndependent
+    file: Vale/Core.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.coreLoss
+    file: Vale/Core.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.commonSubsets
+    file: Vale/Core.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.effectiveCommonSubsets
+    file: Vale/Core.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.moreRowsOfLt
+    file: Vale/Count.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.moreRows
+    file: Vale/Count.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.pigeonSwitch
+    file: Vale/Count.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.extractionMargin
+    file: Vale/Extraction.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.extractTransversal
+    file: Vale/Extraction.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.gapSize
+    file: Vale/Heavy.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.heavyMenu
+    file: Vale/Heavy.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.smallSubcover
+    file: Vale/Helly.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.metricPair
+    file: Vale/Metric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.nodeStep
+    file: Vale/Node.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.normalsIndependent
+    file: Vale/NonShatter.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.noShatter
+    file: Vale/NonShatter.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.coverAfterOmissions
+    file: Vale/NonShatter.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.restrictExtraction
+    file: Vale/Prune.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.eliminateNode
+    file: Vale/Prune.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.lemma5a
+    file: Vale/Recombination.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.lemma5b
+    file: Vale/Recombination.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.separatedColumn
+    file: Vale/Separation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.productNet
+    file: Vale/Separation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.lightSplit
+    file: Vale/Split.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.fixedTests
+    file: Vale/Tests.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.incomingBound
+    file: Vale/Traffic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.dyadicTraffic
+    file: Vale/Traffic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.worstSuccessExists
+    file: Vale/Width.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.appendFailure
+    file: Vale/Width.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.widthLower
+    file: Vale/Width.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.witnessIntersection
+    file: Vale/Witness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.witnessDepth
+    file: Vale/Witness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.witnessTolerance
+    file: Vale/Witness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.witnessSites
+    file: Vale/Witness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.hellyWitnessDepth
+    file: Vale/Witness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: ComparatorChallenges/Window.json (historical v0.4.0)
+  - declaration: Vale.windowTheorem1
+    file: Vale/WindowResults.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    challenge_config: ComparatorChallenges/MainWindow.json
+    comparator_config: ComparatorChallenges/MainWindow.json
+    comparator_result: pass, strict (definition_names=[]), Lean default kernel
+  - declaration: Vale.windowTheorem2
+    file: Vale/WindowResults.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    challenge_config: ComparatorChallenges/MainWindow.json
+    comparator_config: ComparatorChallenges/MainWindow.json
+    comparator_result: pass, strict (definition_names=[]), Lean default kernel
+  - declaration: Vale.windowTheorem3
+    file: Vale/WindowMain.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    challenge_config: ComparatorChallenges/MainWindow.json
+    comparator_config: ComparatorChallenges/MainWindow.json
+    comparator_result: pass, strict (definition_names=[]), Lean default kernel
+  - declaration: Vale.sharpTransitionWindow
+    file: Vale/WindowResults.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowInner.halfspaceInnerLibrary
+    file: Vale/WindowInner.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowInner.halfspaceUnionInnerReal
+    file: Vale/WindowInner.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowForest.familyTests
+    file: Vale/WindowForest.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowAffine.intrinsicModel
+    file: Vale/WindowAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowAffine.liftMenus
+    file: Vale/WindowAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowInitial.finiteRepresentatives
+    file: Vale/WindowInitial.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowInitial.initialGroups
+    file: Vale/WindowInitial.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowAggregate.boundedTests
+    file: Vale/WindowAggregate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowLower.windowWorst_lower
+    file: Vale/WindowLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowUpper.finiteHullHalfspaces
+    file: Vale/WindowUpper.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowUpper.failureDichotomy
+    file: Vale/WindowUpper.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowUpper.menusFromGeometry
+    file: Vale/WindowUpper.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowShort.shortLibraries
+    file: Vale/WindowShort.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowMenuIndex.packMenus
+    file: Vale/WindowMenuIndex.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowBlockScale.block_choice
+    file: Vale/WindowBlockScale.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowBlockScale.terminal_cost
+    file: Vale/WindowBlockScale.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowLog.fixed_tests_tail
+    file: Vale/WindowLog.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowLog.worst_transfer
+    file: Vale/WindowLog.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.WindowSuccess.successFromGeometry
+    file: Vale/WindowSuccess.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.windowUpper
+    file: Vale/WindowResults.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.windowTheorem1_of_failure_bounds
+    file: Vale/WindowAsymptotic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.windowTheorem1_of_theorem2
+    file: Vale/WindowAsymptotic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Vale.windowTheorem2_of_three
+    file: Vale/WindowAsymptotic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+fidelity:
+  divergences: Raw label counts replace masses in local steps. A normal-dependence
+    argument replaces region counting. The common-core loss is reduced. A linear lower
+    bound for the quantile gap follows from the exact append inequality. Additional
+    checked proofs replace the inner approximation with rank induction; the finite-halfspace
+    presentation uses Fourier–Motzkin elimination; the split probability uses second
+    moments and a weaker polynomial test-count bound (sufficient for the same tail
+    rate). No target assumptions are changed.
+review:
+  status: four independent internal reviews passed
+  notes: 'A: exact target fidelity; B: adversarial mathematics; C: 36/36 project module
+    kernel replays, 72 axiom reports, strict Comparator 3/3, 11 definitions rfl and
+    3 semantic mutations rejected; D: independent 38-module build including task/Audit,
+    72 axiom reports, four actual semantic fixtures and negative controls. No operating-system
+    sandbox or independent second kernel. No external peer review or priority certification.'
