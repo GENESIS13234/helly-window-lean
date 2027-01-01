@@ -57,6 +57,28 @@ def main():
     done, pending, active = set(), set(FILES), {}
     with tempfile.TemporaryDirectory(prefix="helly-extension-") as tmp:
         env = os.environ.copy()
+        # Lean resolves a namespace at the first matching search root. The
+        # extension adds modules under Vale, so expose the pinned base's
+        # compiled Vale modules in that same fresh namespace.
+        for entry in env.get("LEAN_PATH", "").split(os.pathsep):
+            source = Path(entry) / "Vale"
+            if not (source / "NonShatter.olean").is_file():
+                continue
+            target = Path(tmp) / "Vale"
+            target.mkdir()
+            for artifact in source.rglob("*"):
+                if not artifact.is_file():
+                    continue
+                rel = artifact.relative_to(source)
+                module = "Vale." + str(rel).split(".olean")[0].split(".ilean")[0].replace("/", ".")
+                if module in FILES:
+                    raise RuntimeError(f"Extension object already present in base: {module}")
+                link = target / rel
+                link.parent.mkdir(parents=True, exist_ok=True)
+                link.symlink_to(artifact.resolve())
+            break
+        else:
+            raise RuntimeError("Pinned Vale base not built. Run lake build Vale, then lake env python3 extension/check.py.")
         env["LEAN_PATH"] = tmp + os.pathsep + env.get("LEAN_PATH", "")
         def check(m):
             obj = Path(tmp).joinpath(*m.split(".")).with_suffix(".olean")
